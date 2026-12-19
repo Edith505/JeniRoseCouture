@@ -73,15 +73,17 @@ La session expire après 30 minutes d’inactivité ou 8 heures au total. Le for
 
 ## Gabarits et ressources visuelles
 
-Les éléments partagés sont dans `app/Views/partials/`. La charte et les adaptations responsive sont dans `public/assets/css/atelier.css`. Les gabarits utilisent la feuille de style du projet. Les polices Inter et Playfair Display sont servies par Apache avec leurs licences dans `public/assets/fonts/`.
-
-La photographie du bandeau est un visuel d’ambiance généré. Pour la remplacer, mettre à jour les deux fichiers WebP du bandeau et, si nécessaire, les dimensions et le texte alternatif dans `app/Views/home.php`.
+Les éléments partagés se trouvent dans `app/Views/partials/`. La feuille `public/assets/css/atelier.css` contient le socle commun et les styles de l’administration. Les pages publiques chargent en plus `public/assets/css/public.css` et `public/assets/js/public.js`. Les polices Inter et Playfair Display et leurs licences sont servies localement.
 
 ## Pages publiques
 
-L’accueil et les pages publiques sont accessibles sur le VirtualHost local. Les pages secondaires utilisent des chemins sous `/index.php/`, compatibles avec la configuration Apache déjà en place. Les textes et tarifs d’exemple partagent une seule source temporaire avant le catalogue administrable.
+Les pages secondaires utilisent les chemins Apache sous `/index.php/`. L’accueil présente les trois premières prestations publiées selon l’ordre du catalogue. Le lien « Toutes les prestations » ouvre le catalogue complet. Les cartes masquent les montants de démonstration. Le type d’action détermine le lien vers la demande de devis, la réservation ou la fiche. Le portrait, le début de l’histoire et les compétences de l’accueil proviennent de la version publiée d’À propos.
 
-Les visuels de la galerie et des cartes de prestations sont des illustrations générées. Les cartes utilisent des WebP de 480 × 360 px. La page Contact attend des coordonnées confirmées et les formulaires seront raccordés à la phase prévue. Avant la mise en ligne, compléter les mentions légales à partir des informations de l’éditeur et de l’hébergeur, puis la politique de confidentialité à partir des traitements réellement activés.
+Les visuels d’ambiance sont des illustrations générées. Pour remplacer le premier visuel, synchroniser les variantes WebP de `app/Views/home.php` avec le tableau de `setupScene` dans `public/assets/js/public.js`. La liste et les légendes de la galerie sont dans `app/Views/pages/galerie.php`. Avant de présenter de véritables réalisations, vérifier leurs droits de publication et adapter le texte d’attribution.
+
+Pour contrôler la navigation, ouvrir le menu mobile avec Entrée puis le fermer avec Échap. Vérifier le retour du focus au bouton. Dans la galerie, agrandir une photo, utiliser les flèches et fermer avec Échap. Sans JavaScript, les liens du menu restent visibles et chaque photo ouvre son fichier. Vérifier aussi les liens des cartes avec les données locales, en contrôlant la prestation sélectionnée dans chaque formulaire.
+
+Les coordonnées et horaires de Contact attendent confirmation. Compléter les mentions légales et la politique de confidentialité avant publication.
 
 - [Mentions obligatoires sur un site professionnel](https://entreprendre.service-public.gouv.fr/vosdroits/F37351?lang=fr)
 - [Information des personnes et transparence selon la CNIL](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence)

@@ -72,3 +72,10 @@
 - Ajout d’une file de notifications pour les rendez-vous, devis, commandes, factures et avoirs.
 - Ajout des rappels, de la relance SMTP avec délai et de l’historique de traitement.
 - Ajout de l’écran d’administration et d’un traitement SMTP en ligne de commande.
+
+## Refonte · phase 2
+
+- Nouvel accueil avec bandeau à navigation manuelle, trois prestations issues du catalogue, portrait et présentation publiés, étapes du projet et accès au rendez-vous et au devis.
+- Nouveau menu mobile et galerie accessible avec navigation au clavier, réduction des animations et liens utilisables sans JavaScript.
+- Cartes photographiques, tarifs confirmés et liens contextualisés vers les formulaires. Mise à jour des gabarits publics, de la FAQ, de la page Contact et du pied de page.
+- Correction du focus à l’ouverture du menu et du repli de la navigation sans JavaScript, vérifiée dans Chrome.

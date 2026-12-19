@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\About;
 
+use App\Database\Connection;
 use DomainException;
 use PDO;
+use PDOException;
 use Throwable;
 
 final class AboutContent
@@ -51,6 +53,18 @@ final class AboutContent
             'quote' => '',
             'sections' => $sections,
         ];
+    }
+
+    public static function published(): ?array
+    {
+        try {
+            return (new self(Connection::open()))->page('published');
+        } catch (PDOException $error) {
+            if (($error->errorInfo[1] ?? null) === 1146) {
+                return null;
+            }
+            throw $error;
+        }
     }
 
     public function page(string $version, bool $preview = false): ?array

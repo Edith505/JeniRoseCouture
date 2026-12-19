@@ -92,3 +92,10 @@
 - Migration 008 appliquée. Déclenchement des événements, remplacement et annulation des rappels, passage du devis au statut envoyé et relances vérifiés en base dans une transaction annulée.
 - PHPMailer et pièces jointes vérifiés avec un serveur SMTP simulé sur la boucle locale. Accès à l’administration, filtre et protection CSRF vérifiés via Apache.
 - Les envois réels sont désactivés. Le serveur SMTP de l’entreprise et l’exécution périodique restent à configurer lors de la mise en service.
+
+## Refonte du site public · phase 2
+
+- Base de travail locale de la phase 16 (`5e301f0`). Accueil, catalogue, navigation, présentation de l’atelier, galerie, FAQ et contact intégrés. Les formulaires continuent d’utiliser les parcours existants.
+- Apache et MySQL locaux, PHP 8.5.4. Syntaxe vérifiée sur 84 fichiers, connexion PDO réussie, 39 liens et ressources internes en HTTP 200, page inconnue en 404 et trois routes privées redirigées vers la connexion.
+- Chrome à 320, 390, 768, 1024 et 1440 px. Quatorze pages ou variantes par largeur, dont les deux modes de réservation et la connexion. Aucune barre de défilement horizontale. Menu mobile, retour du focus, galerie au clavier, FAQ, navigation du bandeau et présélection des prestations contrôlés. Vérifications complémentaires avec animations réduites et JavaScript désactivé.
+- Les essais de cette phase s’arrêtent avant la soumission de demandes. Les tests d’écriture des parcours clients relèvent de la phase 3. Exécution sous PHP 8.3 à vérifier. La galerie utilise des illustrations. Coordonnées professionnelles à confirmer.

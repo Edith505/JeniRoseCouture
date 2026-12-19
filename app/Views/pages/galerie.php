@@ -1,21 +1,30 @@
-<p class="gallery-note">Visuels d’illustration générés pour la présentation du site.</p>
-<ul class="gallery-grid">
-    <li class="gallery-feature">
-        <figure>
-            <img class="page-photo" src="/assets/images/atelier-hero.webp" width="1120" height="900" alt="Tissu rose drapé sur un mannequin de couture et ciseaux de tailleur">
-            <figcaption>Le travail sur mannequin</figcaption>
-        </figure>
-    </li>
-    <li>
-        <figure>
-            <img class="page-photo" src="/assets/images/galerie-geste.webp" width="960" height="640" loading="lazy" alt="Mains qui cousent un textile clair">
-            <figcaption>Le geste de couture</figcaption>
-        </figure>
-    </li>
-    <li>
-        <figure>
-            <img class="page-photo" src="/assets/images/galerie-matieres.webp" width="960" height="640" loading="lazy" alt="Tissus pliés, bobines de fil et dé de couture">
-            <figcaption>Les matières et les outils</figcaption>
-        </figure>
-    </li>
-</ul>
+<?php
+$illustrations = [
+    ['galerie-geste', 'Points cousus à la main sur un tissu clair'],
+    ['galerie-matieres', 'Étoffes, bobines et dé de couture'],
+    ['atelier-lumiere', 'Mannequin et mètre ruban dans un atelier lumineux'],
+    ['service-reparation', 'Détail d’une réparation textile'],
+    ['atelier-hero', 'Drapé d’une robe rose sur un mannequin'],
+];
+if ($activePage === '/') {
+    $illustrations = array_slice($illustrations, 0, 3);
+}
+?>
+<div class="gallery-grid">
+    <?php foreach ($illustrations as [$image, $caption]): ?>
+        <a href="/assets/images/<?= $image ?>.webp" aria-label="Agrandir la photo : <?= $caption ?>">
+            <img src="/assets/images/<?= $image ?>.webp" alt="<?= $caption ?>" loading="lazy" decoding="async">
+            <span aria-hidden="true">⤢</span>
+        </a>
+    <?php endforeach; ?>
+</div>
+<p class="gallery-note">Images d’illustration générées pour évoquer l’univers de la couture.</p>
+<dialog class="photo-viewer" aria-label="Galerie d’illustrations">
+    <button type="button" class="viewer-close" aria-label="Fermer la galerie" autofocus>×</button>
+    <img alt="">
+    <div>
+        <button type="button" data-step="-1" aria-label="Photo précédente">←</button>
+        <p aria-live="polite"></p>
+        <button type="button" data-step="1" aria-label="Photo suivante">→</button>
+    </div>
+</dialog>

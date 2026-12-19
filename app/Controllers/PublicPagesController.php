@@ -14,8 +14,8 @@ final class PublicPagesController
         '/a-propos' => ['À propos', 'Jeni Rose, créatrice passionnée', 'Création sur mesure, retouches et entretien textile.'],
         '/prestations' => ['Prestations', 'Nos prestations', 'De la première idée au dernier point, découvrez les possibilités pour vos vêtements et vos textiles.'],
         '/tarifs' => ['Tarifs', 'Tarifs indicatifs', 'Le prix dépend de la pièce, de la matière et du travail à réaliser.'],
-        '/galerie' => ['Galerie', 'Regards sur la couture', 'Trois images d’ambiance autour des matières, du geste et du travail sur mannequin.'],
-        '/contact' => ['Contact', 'Parlons de votre projet', 'Préparez les informations qui aideront à définir votre besoin.'],
+        '/galerie' => ['Galerie', 'Regards sur la couture', 'Du drapé d’une robe à la précision d’un point, explorez l’univers de la couture.'],
+        '/contact' => ['Contact', 'Parlons de votre projet', 'Pour une retouche ou une création, choisissez la façon de nous présenter votre pièce.'],
         '/faq' => ['FAQ', 'Questions fréquentes', 'Quelques repères avant de faire ajuster, réparer ou créer une pièce.'],
         '/mentions-legales' => ['Mentions légales', 'Mentions légales', 'Version locale en cours de préparation.'],
         '/confidentialite' => ['Confidentialité', 'Confidentialité', 'Informations sur cette version de développement.'],
@@ -54,7 +54,7 @@ final class PublicPagesController
             $activePage = $path;
             $contentView = dirname(__DIR__) . '/Views/pages' . $path . '.php';
             if ($path === '/a-propos') {
-                $content = $this->aboutPage();
+                $content = AboutContent::published();
                 if ($content !== null) {
                     $heading = $content['headline'];
                     $contentView = dirname(__DIR__) . '/Views/partials/about-content.php';
@@ -64,18 +64,6 @@ final class PublicPagesController
         }
 
         return true;
-    }
-
-    private function aboutPage(): ?array
-    {
-        try {
-            return (new AboutContent(Connection::open()))->page('published');
-        } catch (\PDOException $error) {
-            if (($error->errorInfo[1] ?? null) === 1146) {
-                return null;
-            }
-            throw $error;
-        }
     }
 
     private function aboutImage(string $key, string $method): bool
