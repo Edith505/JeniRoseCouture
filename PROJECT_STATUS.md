@@ -86,3 +86,9 @@
 - Registres, synthèses, exports, factures et avoirs développés. L’accès est protégé par la permission `finance.manage`.
 - Calcul de la TVA et PDF de démonstration vérifiés, dont une facture de 25 lignes sur deux pages.
 - Migration 007 appliquée. Numérotation, archivage, avoirs, paiements partiels et remboursements vérifiés en transaction annulée. Les cinq écrans et les exports PDF et CSV ont été vérifiés via Apache. Les mentions propres à l’entreprise restent à renseigner et à vérifier avant utilisation réelle.
+
+## Phase 16 vérifiée en local
+
+- Migration 008 appliquée. Déclenchement des événements, remplacement et annulation des rappels, passage du devis au statut envoyé et relances vérifiés en base dans une transaction annulée.
+- PHPMailer et pièces jointes vérifiés avec un serveur SMTP simulé sur la boucle locale. Accès à l’administration, filtre et protection CSRF vérifiés via Apache.
+- Les envois réels sont désactivés. Le serveur SMTP de l’entreprise et l’exécution périodique restent à configurer lors de la mise en service.

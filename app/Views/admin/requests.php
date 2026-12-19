@@ -144,6 +144,9 @@ $dateLabel = static fn (?string $value): string => $value === null ? '' : Reques
         <?php endif; ?>
         <label>Notes internes <textarea class="field-input" rows="3" maxlength="3000" name="admin_notes"><?= $escape($record['admin_notes']) ?></textarea></label>
         <button class="action action-primary" type="submit">Enregistrer</button>
+        <?php if ($quote && $notificationsNavigation && in_array($record['status'], ['new','review','sent'], true)): ?>
+            <button class="action action-outline" type="submit" name="intent" value="send-quote">Enregistrer et mettre le devis en file d’envoi</button>
+        <?php endif; ?>
         <?php if ($quote && $record['reply']): ?>
             <a class="text-link" href="<?= $escape('mailto:' . $address($record['contact_email']) . '?subject=' . rawurlencode('Votre devis Jeni Rose Couture')
                 . '&body=' . rawurlencode($record['reply'] . ($record['proposed_amount'] === null ? '' : "\n\nMontant proposé : " . $record['proposed_amount'] . ' €'))) ?>">Ouvrir la réponse dans votre messagerie</a>

@@ -17,7 +17,7 @@ final class AdminRequestsController
 
     public function dispatch(string $method, int $actor, array $navigation): void
     {
-        [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation] = $navigation;
+        [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation, $notificationsNavigation] = $navigation;
         $requestNavigation = true;
         $activeAdminPage = 'requests';
         $csrf = AdminSession::token();
@@ -89,7 +89,12 @@ final class AdminRequestsController
                             throw new DomainException('Indiquez un montant avec au maximum deux décimales.');
                         }
                         $reply = RequestInput::text($_POST, 'reply', 3000, 'Réponse');
-                        $this->requests->updateQuote($id, $state, $amount === '' ? null : $amount, $reply, $notes);
+                        if (($_POST['intent'] ?? '') === 'send-quote' && !$notificationsNavigation) {
+                            http_response_code(403);
+                            echo 'Accès à l’envoi de notifications refusé.';
+                            return;
+                        }
+                        $this->requests->updateQuote($id, $state, $amount === '' ? null : $amount, $reply, $notes, ($_POST['intent'] ?? '') === 'send-quote');
                     } else {
                         $this->requests->updateAppointment($id, $state, RequestInput::id($_POST['slot'] ?? null), $notes, $actor);
                     }

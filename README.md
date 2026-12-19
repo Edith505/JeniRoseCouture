@@ -167,3 +167,25 @@ sudo mysql jeni_rose_couture < database/seeders/007_permissions_finances.sql
 - **Dépenses.** Créer les catégories puis inscrire les dépenses TTC avec date, libellé et montant. La vue de suivi exporte une synthèse PDF et les registres de la période au format CSV.
 - **Factures.** Compléter le profil de facturation avec les données légales confirmées. Depuis une commande, confirmer l’adresse de facturation et les dates. Le modèle couvre les prestations domestiques en euros, avec prix contractuels TTC et un taux de TVA par facture ou la franchise en base. L’émission archive le PDF et son instantané. Un avoir total, numéroté dans la même série, conserve le lien vers la facture corrigée. Enregistrer séparément les remboursements effectués.
 - **Numérotation.** Une seule séquence est attribuée dans la même transaction que le stockage du document. Vérifier la série et les mentions applicables à l’entreprise avant toute émission réelle. Pour les opérations concernées par la réforme électronique, la transmission via une plateforme agréée reste à intégrer. [Mentions obligatoires sur une facture](https://entreprendre.service-public.gouv.fr/vosdroits/F31808) · [Facturation électronique et plateformes agréées](https://www.impots.gouv.fr/facturation-electronique-et-plateformes-agreees)
+
+## Notifications
+
+Après la migration financière, créer la file et attribuer l’accès au module.
+
+```sh
+composer install
+sudo mysql jeni_rose_couture < database/migrations/008_notifications.sql &&
+sudo mysql jeni_rose_couture < database/seeders/008_permissions_notifications.sql
+```
+
+Les événements sont ajoutés à la file avec la transaction métier qui les produit. Le traitement SMTP se fait depuis la ligne de commande, séparément des requêtes Apache. **Administration > Notifications** indique l’état de la file et permet de relancer un échec ou d’annuler un message en attente.
+
+Pour activer les envois, renseigner le serveur, l’adresse d’expédition et les identifiants SMTP dans `.env` à partir de `.env.example`. Utiliser `MAIL_TRANSPORT=smtp` avec `MAIL_ENCRYPTION=tls` pour STARTTLS ou `smtps` pour TLS implicite, selon le fournisseur. Le mode `none` est réservé aux serveurs de test sur la boucle locale avec `APP_ENV=local`. `MAIL_TEAM_TO` peut recevoir les avis de nouvelle demande pour l’équipe.
+
+```sh
+php bin/send-notifications.php
+```
+
+Le traitement peut être appelé régulièrement par le planificateur de l’hébergement. Un échec SMTP est réessayé avec délai. En cas d’interruption après acceptation SMTP et avant l’écriture du statut, le serveur peut recevoir une nouvelle tentative avec le même identifiant de message.
+
+Les rappels sont prévus 24 heures avant les rendez-vous confirmés lorsqu’il reste au moins ce délai. Un changement de créneau ou une annulation invalide les rappels en attente. Une réponse de devis est ajoutée à la file via le bouton dédié. Une fois la version correspondante acceptée par SMTP, le devis passe à **Devis envoyé**. Les factures et avoirs sont joints depuis leur archive privée. [Documentation PHPMailer](https://github.com/PHPMailer/PHPMailer)

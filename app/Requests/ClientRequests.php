@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Requests;
 
+use App\Notifications\Events;
+use App\Notifications\Outbox;
 use App\Sales\Sales;
 use DateTimeZone;
 use DomainException;
@@ -85,7 +87,9 @@ final class ClientRequests
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?' . ($client === [] ? '' : ', ?') . ', UTC_TIMESTAMP())',
                 [$serviceId, $automatic ? $slotId : null, $key, ...$contact, $notes, $automatic ? 'automatic' : 'request', $status, ...$client],
             );
-            $this->event((int) $this->db->lastInsertId(), $status, $automatic ? $slotId : null, null);
+            $id = (int) $this->db->lastInsertId();
+            $event = $this->event($id, $status, $automatic ? $slotId : null, null);
+            (new Events($this->db))->appointment($id, $event, true);
         });
     }
 
@@ -166,7 +170,11 @@ final class ClientRequests
             }
 
             $this->query('UPDATE appointments SET status = ?, slot_id = ?, admin_notes = ? WHERE id = ?', [$status, $slot, $notes, $id]);
-            $this->event($id, $status, $slot, $actor);
+            $event = $this->event($id, $status, $slot, $actor);
+            $oldSlot = $record['slot_id'] === null ? null : (int) $record['slot_id'];
+            if ($record['status'] !== $status || $oldSlot !== $slot) {
+                (new Events($this->db))->appointment($id, $event, false, $oldSlot !== null && $slot !== null && $oldSlot !== $slot);
+            }
         });
     }
 
@@ -197,16 +205,36 @@ final class ClientRequests
                 $insert->bindValue(2, $photo, PDO::PARAM_LOB);
                 $insert->execute();
             }
+            (new Events($this->db))->quoteReceived($id, $contact[1]);
         });
     }
 
-    public function updateQuote(int $id, string $state, ?string $amount, string $reply, string $notes): void
+    public function updateQuote(int $id, string $state, ?string $amount, string $reply, string $notes, bool $send = false): void
     {
         if (!isset(self::QUOTE_STATES[$state])) {
             throw new DomainException('Choisissez un statut valide.');
         }
-        $this->query('UPDATE quotes SET status = ?, proposed_amount = ?, reply = ?, admin_notes = ? WHERE id = ?',
-            [$state, $amount, $reply, $notes, $id]);
+        $this->transaction(function () use ($id, $state, $amount, $reply, $notes, $send): void {
+            if ($send && ($amount === null || $reply === '' || !(new Outbox($this->db))->available())) {
+                throw new DomainException('L’envoi d’un devis nécessite un montant, une réponse et la migration des notifications.');
+            }
+            if ($send) {
+                $current = $this->query('SELECT status FROM quotes WHERE id=? FOR UPDATE', [$id])->fetchColumn();
+                if (!in_array($current, ['new','review','sent'], true) || !in_array($state, ['new','review','sent'], true)) {
+                    throw new DomainException('Ce devis ne peut pas être envoyé dans ce statut.');
+                }
+                $state = $current === 'sent' ? 'sent' : 'review';
+            }
+            $this->query('UPDATE quotes SET status = ?, proposed_amount = ?, reply = ?, admin_notes = ? WHERE id = ?',
+                [$state, $amount, $reply, $notes, $id]);
+            if ($send) {
+                $quote = $this->quote($id);
+                if ($quote === null) {
+                    throw new DomainException('Devis introuvable.');
+                }
+                (new Events($this->db))->quoteReply($id, $quote['contact_email'], $reply, $amount);
+            }
+        });
     }
 
     public function appointment(int $id): ?array
@@ -274,10 +302,12 @@ final class ClientRequests
         return [(new Sales($this->db))->resolveClient($contact[0], $contact[1], $contact[2])];
     }
 
-    private function event(int $id, string $status, ?int $slot, ?int $actor): void
+    private function event(int $id, string $status, ?int $slot, ?int $actor): int
     {
         $this->query('INSERT INTO appointment_events (appointment_id, status, slot_id, actor_id, occurred_at) VALUES (?, ?, ?, ?, UTC_TIMESTAMP())',
             [$id, $status, $slot, $actor]);
+
+        return (int) $this->db->lastInsertId();
     }
 
     private function calendarWrite(callable $operation): void

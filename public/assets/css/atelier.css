@@ -637,3 +637,6 @@ button { cursor: pointer; }
 .finance-period { margin-block: 1.1rem; }
 .dashboard-finance { margin-bottom: 0; }
 .dashboard-finance dd > span { font-size: clamp(1.25rem, 2.55vw, 2.35rem); overflow-wrap: anywhere; }
+
+.notification-list .notification-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-left: auto; }
+.notification-list li > div:first-child { flex: 1 1 15rem; }

@@ -66,3 +66,9 @@
 - Ajout des registres de paiements, remboursements et dépenses.
 - Ajout de la facturation numérotée, des PDF archivés, du profil émetteur et des avoirs.
 - Ajout des synthèses, du graphique financier et des exports CSV et PDF.
+
+## Phase 16
+
+- Ajout d’une file de notifications pour les rendez-vous, devis, commandes, factures et avoirs.
+- Ajout des rappels, de la relance SMTP avec délai et de l’historique de traitement.
+- Ajout de l’écran d’administration et d’un traitement SMTP en ligne de commande.

@@ -40,7 +40,7 @@ final class AdminFinanceController
 
     public function dispatch(string $method, int $actor, array $navigation): void
     {
-        [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation] = $navigation;
+        [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation, $notificationsNavigation] = $navigation;
         $activeAdminPage = 'finance';
         $csrf = AdminSession::token();
         $view = $_GET['view'] ?? 'reports';

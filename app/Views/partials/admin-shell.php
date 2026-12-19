@@ -20,6 +20,9 @@ require __DIR__ . '/document-start.php';
             <?php if ($financeNavigation ?? false): ?>
                 <a href="/index.php?route=admin-finances" <?= ($activeAdminPage ?? '') === 'finance' ? 'aria-current="page"' : '' ?>>Finances et factures</a>
             <?php endif; ?>
+            <?php if ($notificationsNavigation ?? false): ?>
+                <a href="/index.php?route=admin-notifications" <?= ($activeAdminPage ?? '') === 'notifications' ? 'aria-current="page"' : '' ?>>Notifications</a>
+            <?php endif; ?>
             <?php if ($aboutNavigation ?? false): ?>
                 <a href="/index.php?route=admin-a-propos" <?= ($activeAdminPage ?? '') === 'about' ? 'aria-current="page"' : '' ?>>Contenu du site · À propos</a>
             <?php endif; ?>

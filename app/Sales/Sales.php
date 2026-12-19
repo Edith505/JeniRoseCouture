@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Sales;
 
 use App\Finance\Billing;
+use App\Notifications\Events;
 use DomainException;
 use PDO;
 use Throwable;
@@ -154,7 +155,7 @@ final class Sales
 
     private function writeOrder(?int $id, array $data, int $actor, ?int $quote = null): int
     {
-        $current = $id === null ? null : $this->query('SELECT client_id, source_quote_id, total_amount FROM orders WHERE id = ? FOR UPDATE', [$id])->fetch();
+        $current = $id === null ? null : $this->query('SELECT client_id, source_quote_id, total_amount, status FROM orders WHERE id = ? FOR UPDATE', [$id])->fetch();
         if ($id !== null && !$current) {
             throw new DomainException('Commande introuvable.');
         }
@@ -228,6 +229,7 @@ final class Sales
         $data['total_amount'] = $amount;
         $this->query('INSERT INTO order_events (order_id,actor_id,status,snapshot,occurred_at) VALUES (?,?,?,?,UTC_TIMESTAMP())',
             [$id, $actor, $data['status'], json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)]);
+        (new Events($this->db))->order($id, $current === null, $current['status'] ?? null, $data['status']);
 
         return $id;
     }

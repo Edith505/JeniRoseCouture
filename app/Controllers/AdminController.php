@@ -13,6 +13,7 @@ use App\Dashboard\Period;
 use App\Database\Connection;
 use App\Finance\Billing;
 use App\Finance\Ledger;
+use App\Notifications\Outbox;
 use DomainException;
 use App\Requests\ClientRequests;
 use App\Sales\Sales;
@@ -34,7 +35,7 @@ final class AdminController
             'admin-login' => ['GET', 'HEAD', 'POST'],
             'admin-logout' => ['POST'],
             'admin', 'admin-catalogue', 'admin-a-propos-apercu', 'admin-a-propos-image' => ['GET', 'HEAD'],
-            'admin-prestation', 'admin-categorie', 'admin-a-propos', 'admin-a-propos-entree', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances' => ['GET', 'HEAD', 'POST'],
+            'admin-prestation', 'admin-categorie', 'admin-a-propos', 'admin-a-propos-entree', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications' => ['GET', 'HEAD', 'POST'],
         };
 
         if (!in_array($method, $allowed, true)) {
@@ -58,7 +59,7 @@ final class AdminController
                 'admin' => $this->home($method),
                 'admin-catalogue', 'admin-prestation', 'admin-categorie',
                 'admin-a-propos', 'admin-a-propos-entree', 'admin-a-propos-apercu', 'admin-a-propos-image',
-                'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances'
+                'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications'
                     => $this->feature($route, $method),
             };
         } catch (Throwable $error) {
@@ -129,7 +130,7 @@ final class AdminController
         AdminSession::touch();
         if ($method === 'GET') {
             $csrf = AdminSession::token();
-            [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation] = self::navigation($access, $userId);
+            [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation, $notificationsNavigation] = self::navigation($access, $userId);
             $profile = $database->prepare('SELECT display_name FROM users WHERE id = ?');
             $profile->execute([$userId]);
             $adminName = (string) $profile->fetchColumn();
@@ -174,6 +175,7 @@ final class AdminController
             str_starts_with($route, 'admin-a-propos') => 'about.manage',
             $route === 'admin-demandes' => 'requests.manage',
             $route === 'admin-finances' => 'finance.manage',
+            $route === 'admin-notifications' => 'notifications.manage',
             $route === 'admin-clients' || $route === 'admin-commandes' => 'sales.manage',
             default => 'catalog.manage',
         };
@@ -190,6 +192,7 @@ final class AdminController
         match ($permission) {
             'about.manage' => (new AdminAboutController(new AboutContent($database)))->dispatch($route, $method, $navigation),
             'requests.manage' => (new AdminRequestsController(new ClientRequests($database)))->dispatch($method, $userId, $navigation),
+            'notifications.manage' => (new AdminNotificationsController(new Outbox($database)))->dispatch($method, $navigation),
             'finance.manage' => (new AdminFinanceController(new Ledger($database), new Billing($database), new Sales($database)))
                 ->dispatch($method, $userId, $navigation),
             'sales.manage' => (new AdminSalesController(new Sales($database)))->dispatch($route, $method, $userId, $navigation),
@@ -205,6 +208,7 @@ final class AdminController
             $access->can($userId, 'requests.manage'),
             $access->can($userId, 'sales.manage'),
             $access->can($userId, 'finance.manage'),
+            $access->can($userId, 'notifications.manage'),
         ];
     }
 

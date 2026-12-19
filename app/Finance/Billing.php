@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Finance;
 
 use App\Dashboard\Period;
+use App\Notifications\Events;
 use App\Sales\Money;
 use App\Sales\Sales;
 use DomainException;
@@ -162,6 +163,8 @@ final class Billing
             $item->execute([$id, $position, $line['description'], $line['quantity'], $line['unit_ht'], $line['vat_basis_points'],
                 $line['amount_ht'], $line['tax_amount'], $line['amount_ttc']]);
         }
+        (new Events($this->db))->invoice($id, $document['number'], $document['kind'] === 'credit');
+
         return $id;
     }
 

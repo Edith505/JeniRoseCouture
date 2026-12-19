@@ -20,6 +20,6 @@
     <?php if ($profile['regime'] === 'taxable'): ?>
         <label>Taux de TVA pour l’ensemble de la facture (%) <input name="vat_rate" inputmode="decimal" class="field-input" maxlength="6" required value="<?= $value('vat_rate') ?>"></label>
     <?php endif; ?>
-    <p class="catalogue-note">L’émission attribue un numéro et archive le PDF. Une correction se fait par un avoir.</p>
+    <p class="catalogue-note">L’émission attribue un numéro et archive le PDF. Une correction se fait par un avoir. La facture est mise en file pour son envoi au client.</p>
     <button class="action action-primary" name="intent" value="invoice">Émettre et archiver le PDF</button>
 </form>
