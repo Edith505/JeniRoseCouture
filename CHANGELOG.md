@@ -91,3 +91,8 @@
 - Séparation des styles de la vitrine et de l’administration, y compris la connexion. Inter et icônes Lucide locales, navigation par permission, menu mobile et compte connecté.
 - Cartes d’activité et financières, périodes, histogramme et anneau Chart.js avec données textuelles. Nouvelle présentation du planning et des prochains rendez-vous.
 - Harmonisation des formulaires, confirmations, tableaux, statuts et navigation par pages dans les résultats. Maintien des filtres et exports existants.
+
+## Refonte · phase 5
+
+- Politique de confidentialité, mentions légales, informations sur les cookies et projet de CGV. Sommaires, navigation croisée et encadrés de validation.
+- Notices à la collecte sur les demandes et la connexion. Cartographie des traitements et points à confirmer avant publication.

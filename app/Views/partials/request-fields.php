@@ -52,7 +52,7 @@
         <?php if ($quote): ?>
             <div class="attachment">
                 <label for="photos">Photos de votre pièce <small>(facultatif)</small></label>
-                <small id="photo-help">Jusqu’à 3 images JPEG, PNG ou WebP de 2 Mio chacune.</small>
+                <small id="photo-help">Jusqu’à 3 images JPEG, PNG ou WebP de 2 Mio chacune. Cadrez la pièce seule, sans visage ni document personnel.</small>
                 <input class="field-input" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple
                     <?= $invalidField === 'photos' ? 'aria-invalid="true" aria-describedby="photo-help request-error"' : 'aria-describedby="photo-help"' ?>>
                 <p class="photo-status" role="status"></p>
@@ -87,7 +87,12 @@
             <p><?= $quote ? 'L’atelier étudiera votre demande avant de proposer un tarif.' : 'L’atelier devra confirmer la date du rendez-vous avec vous.' ?></p>
         </section>
     <?php endif; ?>
-    <p class="request-privacy">Ces informations servent à traiter votre demande. <a href="/index.php/confidentialite">Confidentialité</a></p>
+    <p class="request-privacy">
+        Jeni Rose Couture utilise vos coordonnées et les détails du projet pour <?= $quote ? 'préparer votre devis et vous répondre' : 'organiser votre rendez-vous et vous recontacter' ?>.
+        Les champs obligatoires permettent de traiter votre demande.
+        <?php if ($quote): ?>Vos photos sont facultatives et restent privées.<?php endif; ?>
+        <a href="/index.php/confidentialite">Utilisation des données et exercice de vos droits</a>.
+    </p>
     <div class="request-buttons">
         <button type="button" class="text-link previous" hidden>← Retour</button>
         <button class="action action-primary next" type="button" hidden>Continuer <span aria-hidden="true">→</span></button>

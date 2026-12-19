@@ -17,8 +17,10 @@ final class PublicPagesController
         '/galerie' => ['Galerie', 'Regards sur la couture', 'Du drapé d’une robe à la précision d’un point, explorez l’univers de la couture.'],
         '/contact' => ['Contact', 'Parlons de votre projet', 'Pour une retouche ou une création, choisissez la façon de nous présenter votre pièce.'],
         '/faq' => ['FAQ', 'Questions fréquentes', 'Quelques repères avant de faire ajuster, réparer ou créer une pièce.'],
-        '/mentions-legales' => ['Mentions légales', 'Mentions légales', 'Version locale en cours de préparation.'],
-        '/confidentialite' => ['Confidentialité', 'Confidentialité', 'Informations sur cette version de développement.'],
+        '/mentions-legales' => ['Mentions légales', 'Mentions légales', 'Qui édite ce site, où il est hébergé et comment utiliser ses contenus.'],
+        '/confidentialite' => ['Confidentialité', 'Politique de confidentialité', 'Comment l’atelier utilise vos informations, de votre première demande au suivi de votre commande.'],
+        '/cookies' => ['Cookies', 'Cookies et sessions', 'Les témoins nécessaires aux formulaires et à la connexion de l’équipe.'],
+        '/cgv' => ['Conditions générales de vente', 'Conditions générales de vente', 'Les informations à connaître avant de confier votre pièce à l’atelier.'],
     ];
 
     public function dispatch(string $path, string $method): bool

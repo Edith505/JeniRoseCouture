@@ -115,3 +115,10 @@
 - PHP 8.5.4, contrôle de syntaxe des 89 fichiers PHP. Connexion disponible sous Apache. Tests fonctionnels sur serveur PHP et MySQL 8.4 isolé avec données fictives. Accès anonyme, trois rôles avec droits distincts, refus HTTP 403, CSRF, création de client, déconnexion, indicateur de dépense et exports CSV et PDF vérifiés.
 - Chrome, 21 vues ou variantes à 320, 390, 768, 1024 et 1440 px sans débordement global. Contrôles du volet mobile au clavier, de la pagination, des périodes, des graphiques, du refus d’archivage et du menu utilisateur.
 - Exécution sous PHP 8.3 et cycle complet d’émission des factures et avoirs à revérifier. Aucune modification des calculs, règles de réservation ou tables applicatives.
+
+## Refonte · phase 5 · confidentialité et informations légales
+
+- Phase 4 validée et publiée sur master sous 5736f78. Arbre Git identique à b05a7aa.
+- Quatre projets de documents reliés au pied de page. Voir la cartographie et les validations dans [confidentialité et vente](docs/confidentialite-et-vente.md). Aucun déploiement, changement de base ou envoi de notification.
+- PHP 8.5.4, syntaxe des 93 fichiers vérifiée. Contrôle de 51 liens locaux et ancres. Apache local et Chrome, neuf pages à 320, 390, 768, 1024 et 1440 px. Contrôle des sommaires, liens de pied de page, notices et largeur. GET et HEAD acceptés sur les quatre documents, POST refusé avec 405. Deux cookies de session observés selon le parcours. Aucun cookie émis à la consultation des documents.
+- Restent à valider les données professionnelles, les prestataires, les durées, les conditions de vente, les droits sur les images et les paramètres de production. La phase 6 attend la validation de la phase 5.

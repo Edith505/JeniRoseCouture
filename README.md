@@ -83,7 +83,9 @@ Les visuels d’ambiance sont des illustrations générées. Pour remplacer le p
 
 Pour contrôler la navigation, ouvrir le menu mobile avec Entrée puis le fermer avec Échap. Vérifier le retour du focus au bouton. Dans la galerie, agrandir une photo, utiliser les flèches et fermer avec Échap. Sans JavaScript, les liens du menu restent visibles et chaque photo ouvre son fichier. Vérifier aussi les liens des cartes avec les données locales, en contrôlant la prestation sélectionnée dans chaque formulaire.
 
-Les coordonnées et horaires de Contact attendent confirmation. Compléter les mentions légales et la politique de confidentialité avant publication.
+Les coordonnées et horaires de Contact attendent confirmation. Les quatre documents accessibles depuis le pied de page sont des projets à relire. Voir la [cartographie et les décisions avant publication](docs/confidentialite-et-vente.md).
+
+Les routes `/index.php/confidentialite`, `/index.php/mentions-legales`, `/index.php/cgv` et `/index.php/cookies` sont rendues sans accès à la base. Les vues alimentent le sommaire et les encadrés du composant `app/Views/partials/legal-document.php`. Les paragraphes autorisent des liens HTML statiques de confiance. Ne jamais y injecter de contenu issu des formulaires. Après validation, intégrer les renseignements professionnels autorisés, retirer les encadrés résolus et actualiser la date et le statut de chaque document. Aucun contrôle automatique ne bloque un déploiement de ces brouillons.
 
 - [Mentions obligatoires sur un site professionnel](https://entreprendre.service-public.gouv.fr/vosdroits/F37351?lang=fr)
 - [Information des personnes et transparence selon la CNIL](https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence)

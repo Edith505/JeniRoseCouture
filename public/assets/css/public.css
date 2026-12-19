@@ -374,3 +374,42 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
     .action:hover, .service-detail:hover img, .gallery-grid a:hover img, .text-link:hover span { transform: none; }
 }
+
+/* Informations légales */
+@media (min-width: 960px) {
+    .footer-inner { grid-template-columns: 1.2fr repeat(3, 1fr); }
+    .footer-brand { grid-column: auto; }
+}
+.legal-layout {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+}
+.legal-menu { position: sticky; top: 2rem; }
+.legal-menu nav { display: grid; gap: .25rem; }
+.legal-menu a { text-decoration: none; padding: .7rem 1rem; border-radius: .65rem; font-size: .92rem; }
+.legal-menu a:hover, .legal-menu [aria-current] { background: var(--blush); color: var(--accent); }
+.legal-menu [aria-current] { font-weight: 600; box-shadow: inset 3px 0 var(--rose); }
+.legal-copy { max-width: 72ch; line-height: 1.75; }
+.legal-copy a { color: var(--accent); text-underline-offset: .2em; }
+.legal-copy .legal-version { margin: 0 0 1rem; color: var(--accent); font-weight: 600; font-size: .88rem; }
+.legal-index { display: grid; gap: .45rem 1.4rem; grid-template-columns: 1fr 1fr; font-size: .92rem; }
+.legal-copy section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.legal-copy h2 { scroll-margin-top: 2rem; margin-bottom: 1rem; font-weight: 500; line-height: 1.2; }
+.legal-copy .legal-pending { padding: 1rem 1.2rem; background: var(--blush); border-radius: .75rem; font-size: .9rem; }
+.legal-pending strong { display: block; color: var(--accent); }
+@media (max-width: 840px) {
+    .legal-layout { grid-template-columns: minmax(0, 1fr); }
+    .legal-menu { position: static; order: 2; }
+    .legal-menu nav { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+    .legal-index, .legal-menu nav, .footer-inner { grid-template-columns: 1fr; }
+    main:has(.legal-layout) .page-heading h1 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+}
+@media print {
+    .legal-menu, .legal-index, .site-header, .site-footer { display: none; }
+    .legal-layout { display: block; }
+    .legal-copy h2 { break-after: avoid; }
+}

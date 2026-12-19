@@ -15,8 +15,9 @@
             <a href="/index.php/devis">Demander un devis</a>
             <a href="/index.php/contact">Contact</a>
             <a href="/index.php/faq">FAQ</a>
-            <a href="/index.php/mentions-legales">Mentions légales</a>
-            <a href="/index.php/confidentialite">Confidentialité</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Informations légales">
+            <?php require __DIR__ . '/legal-links.php'; ?>
         </nav>
     </div>
     <div class="footer-base">

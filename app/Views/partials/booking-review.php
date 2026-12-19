@@ -12,6 +12,7 @@
         <?php if ($value('preference') !== ''): ?><dt>Préférences</dt><dd><?= $value('preference') ?></dd><?php endif; ?>
         <?php if ($value('notes') !== ''): ?><dt>Informations</dt><dd><?= $value('notes') ?></dd><?php endif; ?>
     </dl>
+    <p class="request-privacy">La confirmation réserve le créneau. <a href="/index.php/confidentialite">Vos données et vos droits</a>.</p>
     <form method="post" class="request-buttons" action="<?= $escape($formPath) ?>">
         <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
         <input type="hidden" name="review_key" value="<?= $escape($reviewKey) ?>">
