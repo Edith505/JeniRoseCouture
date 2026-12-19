@@ -1,9 +1,10 @@
 # État du projet
 
+**Refonte en phase 8, en attente de validation.** [Résultats de la recette et conditions de mise en ligne](docs/livraison.md). Les sections qui suivent retracent les étapes dans leur ordre historique.
+
 - Phases 1 à 3 validées. Apache exécute PHP 8.5 sur le domaine local. La connexion PDO à MySQL et le débogage Xdebug en ligne de commande ont été testés.
 - Phase 4 validée. Le socle MVC comprend le point d’entrée public, le contrôleur, la vue d’accueil et le traitement des requêtes non prises en charge.
 - Phase 5 validée. L’autoload Composer et la fabrique PDO sont intégrés. Le contrôle sur la base locale a renvoyé `Connexion PDO : 1`.
-- Phases suivantes à venir. Base de données, authentification, identité visuelle, site public, réservations, devis, administration, finances, notifications, SEO, tests et déploiement.
 
 ## Vérifications de la phase 4
 
@@ -136,3 +137,9 @@
 - Phase 7 locale. 99 fichiers PHP vérifiés sous PHP 8.5.4. Tests de sécurité et de référencement réussis. Plan local de 15 URL et contrôle de 45 destinations. Les routes courtes et historiques ont été testées dans une copie sous Apache HTTPS avec MySQL isolé.
 - [Mesures et vérifications détaillées](docs/referencement-performance.md). Accueil à 1 440 px, environ 18 % de ressources transférées en moins. Vérifications automatiques d’accessibilité sur 20 pages à deux largeurs, interactions sur cinq largeurs. Aucun déploiement ni activation d’indexation.
 - Validation de la phase 7 attendue avant la phase 8. Restent notamment la confirmation du domaine et des contenus, l’audit manuel d’accessibilité, les mesures de terrain et la vérification sur PHP 8.3.
+
+## Refonte · phase 8 · validation et livraison
+
+- Phase 7 validée et publiée sur master au commit 18c0ffc. Arbre identique à a74999e.
+- Recette isolée réussie avec Apache, PHP 8.3.6 et 8.5.4, MySQL 8.4.13, 100 fichiers PHP par version. Concurrence, administration, prix, règlements, documents, SMTP local et restauration vérifiés. Chrome testé à cinq largeurs.
+- [Rapport et procédure de déploiement](docs/livraison.md). Aucun déploiement. Restent à confirmer les contenus, les textes légaux, le domaine, les secrets, l’hébergement, les tâches, le SMTP externe et les sauvegardes réelles. Mettre Composer à jour avant livraison.

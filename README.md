@@ -1,6 +1,6 @@
 # Jeni Rose Couture
 
-Php mysql Js css html MVC API
+[Recette et guide de livraison](docs/livraison.md) · [État du projet](PROJECT_STATUS.md) · [Historique](CHANGELOG.md)
 
 Application PHP pour le site public et la gestion privée de Jeni Rose Couture.
 

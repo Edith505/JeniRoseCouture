@@ -108,3 +108,8 @@
 - Titres et descriptions par page, Open Graph, favicon, URL canoniques, données structurées et plan XML des pages publiques. URL courtes activables dans Apache, anciennes routes conservées.
 - Vignettes WebP, chargement conditionnel de la galerie, allègement de la feuille publique, stabilisation du menu mobile et restitution du focus après consultation d’une image.
 - Réutilisation de la configuration et des connexions publiques, sélection limitée sur l’accueil et revalidation des images publiques. Guide et tests de référencement.
+
+## Refonte · phase 8 · recette et livraison
+
+- Ajout de tests isolés sous Apache et MySQL, avec scénarios PHP concurrents, vérification des droits, des règlements et des PDF, simulation SMTP et restauration chiffrée.
+- Documentation de la compatibilité PHP 8.3 et 8.5, des résultats, des décisions en attente et du retour arrière. Aucune modification du schéma ou des calculs métier.
