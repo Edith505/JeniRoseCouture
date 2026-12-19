@@ -1,5 +1,5 @@
 <div class="catalogue-toolbar">
-    <h1>Prestations et tarifs</h1>
+    <h2>Catalogue</h2>
     <a class="action action-primary" href="/index.php?route=admin-prestation">Ajouter une prestation</a>
 </div>
 
@@ -7,8 +7,8 @@
     <p class="catalogue-success" role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
-<div class="catalogue-table-wrap">
-    <table class="catalogue-table">
+<div class="catalogue-table-wrap" tabindex="0" role="region" aria-label="Prestations">
+    <table class="catalogue-table" data-paginate>
         <thead>
             <tr><th scope="col">Prestation</th><th scope="col">Catégorie</th><th scope="col">Tarif</th><th scope="col">État</th><th scope="col">Gestion</th></tr>
         </thead>
@@ -22,7 +22,7 @@
                     <th scope="row"><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></th>
                     <td><?= htmlspecialchars($service['category_name'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td><?php require dirname(__DIR__) . '/partials/service-price.php'; ?></td>
-                    <td><?= $archived ? 'Archivée' : ($published ? 'Publiée' : 'Masquée') ?></td>
+                    <td><?= $archived ? $badge('archived', 'Archivée') : ($published ? $badge('published', 'Publiée') : $badge('hidden', 'Masquée')) ?></td>
                     <td>
                         <?php if (!$archived): ?>
                             <a class="text-link" href="/index.php?route=admin-prestation&amp;id=<?= (int) $service['id'] ?>">Modifier</a>

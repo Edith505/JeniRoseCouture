@@ -4,8 +4,7 @@ $value = static fn (string $key, string $default = ''): string
 $formAction = '/index.php?route=' . ($categoryForm ? 'admin-categorie' : 'admin-prestation')
     . ($id === null ? '' : '&amp;id=' . $id);
 ?>
-<p><a class="text-link" href="/index.php?route=admin-catalogue">← Retour au catalogue</a></p>
-<h1><?= htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') ?></h1>
+<p><a class="text-link" href="/index.php?route=admin-catalogue">Retour au catalogue</a></p>
 <?php if ($message !== null): ?>
     <p class="form-message" role="alert"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>

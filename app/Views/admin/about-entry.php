@@ -7,8 +7,7 @@ $base = '/index.php?route=admin-a-propos-entree&amp;';
 $action = $base . ($key === null ? 'kind=' . rawurlencode($kind) : 'key=' . rawurlencode($key));
 $archived = !empty($item['archived']);
 ?>
-<p><a class="text-link" href="/index.php?route=admin-a-propos">← Revenir à l’éditeur</a></p>
-<h1><?= AboutContent::KINDS[$kind] ?></h1>
+<p><a class="text-link" href="/index.php?route=admin-a-propos">Revenir à l’éditeur</a></p>
 <?php if ($message !== null): ?>
     <p class="form-message" role="alert"><?= $escape($message) ?></p>
 <?php endif; ?>

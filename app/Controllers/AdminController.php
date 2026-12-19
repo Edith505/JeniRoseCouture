@@ -22,12 +22,18 @@ use Throwable;
 final class AdminController
 {
     private const LOGIN = '/index.php?route=admin-login';
+    private string $scriptNonce;
     private const HOME = '/index.php?route=admin';
 
     public function dispatch(string $route, string $method): void
     {
         header('Cache-Control: no-store');
-        $scripts = in_array($route, ['admin', 'admin-finances'], true) ? "; script-src 'self'" : '';
+        $this->scriptNonce = base64_encode(random_bytes(18));
+        $scripts = match ($route) {
+            'admin', 'admin-finances' => "; script-src 'self'",
+            'admin-login', 'admin-logout' => '',
+            default => "; script-src 'nonce-{$this->scriptNonce}'",
+        };
         header("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" . $scripts);
         header('Referrer-Policy: no-referrer');
 
@@ -130,10 +136,8 @@ final class AdminController
         AdminSession::touch();
         if ($method === 'GET') {
             $csrf = AdminSession::token();
-            [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation, $notificationsNavigation] = self::navigation($access, $userId);
-            $profile = $database->prepare('SELECT display_name FROM users WHERE id = ?');
-            $profile->execute([$userId]);
-            $adminName = (string) $profile->fetchColumn();
+            $navigation = $this->navigation($database, $access, $userId);
+            [$catalogueNavigation, $aboutNavigation, $requestNavigation, $salesNavigation, $financeNavigation, $notificationsNavigation] = $navigation;
             $activeAdminPage = 'overview';
             $overview = $salesStats = $financeStats = null;
             $period = null;
@@ -188,7 +192,7 @@ final class AdminController
         }
 
         AdminSession::touch();
-        $navigation = self::navigation($access, $userId);
+        $navigation = $this->navigation($database, $access, $userId);
         match ($permission) {
             'about.manage' => (new AdminAboutController(new AboutContent($database)))->dispatch($route, $method, $navigation),
             'requests.manage' => (new AdminRequestsController(new ClientRequests($database)))->dispatch($method, $userId, $navigation),
@@ -200,8 +204,10 @@ final class AdminController
         };
     }
 
-    private static function navigation(AdminAccess $access, int $userId): array
+    private function navigation(\PDO $database, AdminAccess $access, int $userId): array
     {
+        $profile = $database->prepare('SELECT display_name FROM users WHERE id = ?');
+        $profile->execute([$userId]);
         return [
             $access->can($userId, 'catalog.manage'),
             $access->can($userId, 'about.manage'),
@@ -209,6 +215,8 @@ final class AdminController
             $access->can($userId, 'sales.manage'),
             $access->can($userId, 'finance.manage'),
             $access->can($userId, 'notifications.manage'),
+            'name' => (string) $profile->fetchColumn(),
+            'nonce' => $this->scriptNonce,
         ];
     }
 

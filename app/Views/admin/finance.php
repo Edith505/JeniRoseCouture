@@ -10,13 +10,6 @@ $to = $period->end->modify('-1 day')->format('Y-m-d');
 $queryPeriod = http_build_query(['period' => 'custom', 'from' => $from, 'to' => $to]);
 $amount = static fn (string $value): string => $e(InvoiceAmounts::label($value));
 ?>
-<h1><?= $e($views[$view]) ?></h1>
-<nav class="request-modes" aria-label="Modules financiers">
-    <?php foreach ($views as $keyName => $label): ?>
-        <a class="action <?= $keyName === $view ? 'action-primary' : 'action-outline' ?>" href="/index.php?route=admin-finances&amp;view=<?= $keyName ?>"
-            <?= $keyName === $view ? 'aria-current="page"' : '' ?>><?= $e($label) ?></a>
-    <?php endforeach; ?>
-</nav>
 <?php if ($saved): ?><p class="catalogue-success" role="status">Changements enregistrés.</p><?php endif; ?>
 <?php if ($error !== null): ?><p class="form-message" role="alert"><?= $e($error) ?></p><?php endif; ?>
 
@@ -196,32 +189,53 @@ $amount = static fn (string $value): string => $e(InvoiceAmounts::label($value))
 
     <section class="catalogue-categories">
         <h2>Historique de la période</h2>
-        <?php if ($rows === []): ?><p>Aucune opération pour les filtres sélectionnés.</p><?php endif; ?>
-        <ul class="catalogue-category-list sales-list" role="list">
-            <?php foreach ($rows as $row): ?>
-                <li>
-                    <?php if ($view === 'invoices'): ?>
-                        <?php
-                        $status = $row['kind'] === 'credit' ? 'Avoir' : ($row['credited_by'] ? 'Créditée'
-                            : (Money::cents($row['net_paid'], 10) >= Money::cents($row['total_ttc'], 10) ? 'Réglée'
-                                : (Money::cents($row['net_paid'], 10) > 0 ? 'Partiellement réglée' : 'À régler')));
-                        ?>
-                        <strong><?= $e($row['number']) ?></strong>
-                        <span><?= $e($row['issue_on'] . ' · ' . $row['name'] . ' · ' . $status) ?></span>
-                        <span><?= $amount($row['total_ttc']) ?></span>
-                        <a class="text-link" href="/index.php?route=admin-finances&amp;view=invoices&amp;id=<?= (int) $row['id'] ?>">Ouvrir</a>
-                    <?php elseif ($view === 'payments'): ?>
-                        <strong><?= $e($row['booked_on'] . ' · ' . $row['name']) ?></strong>
-                        <span><?= $e(($row['direction'] === 'refund' ? 'Remboursement' : 'Encaissement') . ' · ' . Ledger::METHODS[$row['method']]) ?></span>
-                        <span><?= $amount($row['amount']) ?></span>
-                        <?php if ($row['reference'] !== ''): ?><span><?= $e($row['reference']) ?></span><?php endif; ?>
-                        <a class="text-link" href="/index.php?route=admin-finances&amp;view=payments&amp;order=<?= (int) $row['order_id'] ?>">Commande n° <?= (int) $row['order_id'] ?></a>
-                    <?php else: ?>
-                        <strong><?= $e($row['booked_on'] . ' · ' . $row['category']) ?></strong>
-                        <span><?= $e($row['description']) ?></span><span><?= $amount($row['amount']) ?></span>
-                    <?php endif; ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <?php if ($rows === []): ?>
+            <div class="empty-state"><?= $icon('wallet') ?>Aucune opération pour les filtres sélectionnés.</div>
+        <?php else: ?>
+            <div class="catalogue-table-wrap" tabindex="0" role="region" aria-label="Historique de la période">
+                <table class="catalogue-table" data-paginate>
+                    <thead><tr>
+                        <?php if ($view === 'invoices'): ?>
+                            <th>Document</th><th>Date</th><th>Client</th><th>Statut</th><th class="amount">Total TTC</th><th>Action</th>
+                        <?php elseif ($view === 'payments'): ?>
+                            <th>Date</th><th>Client</th><th>Mouvement</th><th>Référence</th><th class="amount">Montant</th><th>Commande</th>
+                        <?php else: ?>
+                            <th>Date</th><th>Catégorie</th><th>Description</th><th class="amount">Montant</th>
+                        <?php endif; ?>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($rows as $row): ?>
+                        <tr>
+                            <?php if ($view === 'invoices'): ?>
+                                <?php
+                                $status = $row['kind'] === 'credit' ? 'Avoir' : ($row['credited_by'] ? 'Créditée'
+                                    : (Money::cents($row['net_paid'], 10) >= Money::cents($row['total_ttc'], 10) ? 'Réglée'
+                                        : (Money::cents($row['net_paid'], 10) > 0 ? 'Partiellement réglée' : 'À régler')));
+                                $state = match ($status) {
+                                    'Réglée' => 'paid', 'Partiellement réglée' => 'partial', 'À régler' => 'unpaid', default => 'credit',
+                                };
+                                ?>
+                                <th scope="row"><?= $e($row['number']) ?></th>
+                                <td><?= $e($row['issue_on']) ?></td><td><?= $e($row['name']) ?></td>
+                                <td><?= $badge($state, $status) ?></td>
+                                <td class="amount"><?= $amount($row['total_ttc']) ?></td>
+                                <td><a class="text-link" href="/index.php?route=admin-finances&amp;view=invoices&amp;id=<?= (int) $row['id'] ?>">Ouvrir <?= $icon('chevron-right') ?></a></td>
+                            <?php elseif ($view === 'payments'): ?>
+                                <th scope="row"><?= $e($row['booked_on']) ?></th>
+                                <td><?= $e($row['name']) ?></td>
+                                <td><?= $row['direction'] === 'refund' ? $badge('partial', 'Remboursement') : $badge('paid', 'Encaissement') ?> <?= $e(Ledger::METHODS[$row['method']]) ?></td>
+                                <td><?= $e($row['reference']) ?></td>
+                                <td class="amount"><?= $amount($row['amount']) ?></td>
+                                <td><a class="text-link" href="/index.php?route=admin-finances&amp;view=payments&amp;order=<?= (int) $row['order_id'] ?>">N° <?= (int) $row['order_id'] ?></a></td>
+                            <?php else: ?>
+                                <th scope="row"><?= $e($row['booked_on']) ?></th><td><?= $e($row['category']) ?></td>
+                                <td><?= $e($row['description']) ?></td><td class="amount"><?= $amount($row['amount']) ?></td>
+                            <?php endif; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
     </section>
 <?php endif; ?>

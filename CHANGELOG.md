@@ -85,3 +85,9 @@
 - Formulaires publics par étapes, contrôle des champs et récapitulatif avant envoi. La sélection d’une prestation est reprise lors du passage à la consultation des disponibilités.
 - Filtrage des créneaux par lieu, résumé modifiable et conservation des coordonnées après un conflit à la confirmation.
 - Aperçu et retrait des photographies de devis avant l’envoi, indication du champ à corriger et confirmations distinctes selon le type de demande.
+
+## Refonte · phase 4
+
+- Séparation des styles de la vitrine et de l’administration, y compris la connexion. Inter et icônes Lucide locales, navigation par permission, menu mobile et compte connecté.
+- Cartes d’activité et financières, périodes, histogramme et anneau Chart.js avec données textuelles. Nouvelle présentation du planning et des prochains rendez-vous.
+- Harmonisation des formulaires, confirmations, tableaux, statuts et navigation par pages dans les résultats. Maintien des filtres et exports existants.

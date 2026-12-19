@@ -4,7 +4,6 @@ use App\About\AboutContent;
 $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 ?>
 <div class="catalogue-toolbar">
-    <h1>Modifier la page À propos</h1>
     <a class="action action-outline" href="/index.php?route=admin-a-propos-apercu">Prévisualiser le brouillon</a>
 </div>
 <?php if ($notice !== null): ?>

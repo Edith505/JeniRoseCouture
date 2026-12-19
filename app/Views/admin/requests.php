@@ -5,17 +5,11 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $address = static fn (string $email): string => str_replace('%40', '@', rawurlencode($email));
 $dateLabel = static fn (?string $value): string => $value === null ? '' : RequestInput::label($value);
 ?>
-<h1><?= $escape($heading) ?></h1>
-<nav class="request-modes" aria-label="Gestion des demandes">
-    <?php foreach (['appointments' => 'Rendez-vous', 'quotes' => 'Devis', 'agenda' => 'Créneaux'] as $key => $label): ?>
-        <a class="action <?= $view === $key ? 'action-primary' : 'action-outline' ?>"
-            href="/index.php?route=admin-demandes&amp;view=<?= $key ?>" <?= $view === $key ? 'aria-current="page"' : '' ?>><?= $label ?></a>
-    <?php endforeach; ?>
-</nav>
 <?php if ($saved): ?><p class="catalogue-success" role="status">Changements enregistrés.</p><?php endif; ?>
 <?php if ($error !== null): ?><p class="form-message" role="alert"><?= $escape($error) ?></p><?php endif; ?>
 
 <?php if ($agenda): ?>
+    <div class="planning-tools">
     <form class="catalogue-form admin-card" action="<?= $escape($base) ?>" method="post">
         <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
         <h2>Ouvrir un créneau</h2>
@@ -45,22 +39,23 @@ $dateLabel = static fn (?string $value): string => $value === null ? '' : Reques
         </div>
         <button class="action action-outline" type="submit" name="intent" value="close-day">Fermer aux nouvelles réservations</button>
     </form>
+    </div>
     <section class="catalogue-categories">
         <h2>Créneaux à venir</h2>
         <?php if ($rows === []): ?><p>Aucun créneau ouvert.</p><?php endif; ?>
-        <ul class="catalogue-category-list" role="list">
+        <ul class="catalogue-category-list" data-paginate role="list">
             <?php foreach ($rows as $row): ?>
                 <li>
                     <strong><?= $escape($dateLabel($row['starts_utc'])) ?></strong>
-                    <span><?= $escape($row['resource_name'] . ' · ' . $row['location']) ?></span>
-                    <?php if ($row['occupied']): ?><span>Attribué</span><?php endif; ?>
+                    <span><?= $escape($row['resource_name'] . ' · ' . $row['location']) ?> · <?= $row['mode'] === 'home' ? 'À domicile' : 'En atelier' ?></span>
+                    <?php if ($row['occupied']): ?><?= $badge('confirmed', 'Attribué') ?><?php elseif ($row['enabled']): ?><?= $badge('proposed', 'Disponible') ?><?php endif; ?>
                     <?php if ($row['enabled']): ?>
                         <form action="<?= $escape($base) ?>" method="post">
                             <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
                             <input type="hidden" name="slot" value="<?= (int) $row['id'] ?>">
                             <button class="action action-outline" name="intent" value="close">Fermer aux nouvelles réservations</button>
                         </form>
-                    <?php else: ?><span>Fermé</span><?php endif; ?>
+                    <?php else: ?><?= $badge('archived', 'Fermé') ?><?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>
@@ -80,20 +75,28 @@ $dateLabel = static fn (?string $value): string => $value === null ? '' : Reques
         <label>Nom ou prestation <input class="field-input" type="search" name="search" value="<?= $escape($search) ?>" maxlength="100"></label>
         <button class="action action-outline" type="submit">Filtrer</button>
     </form>
-    <ul class="catalogue-category-list" role="list">
-        <?php foreach ($rows as $row): ?>
-            <li>
-                <strong><?= $escape($row['contact_name']) ?></strong>
-                <span><?= $escape($row['service_name']) ?></span>
-                <span><?= $states[$row['status']] ?></span>
-                <?php if (!empty($row['starts_utc'])): ?><span><?= $escape($dateLabel($row['starts_utc'])) ?></span><?php endif; ?>
-                <a class="text-link" href="<?= $escape($base . '&id=' . $row['id']) ?>">Ouvrir la demande</a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-    <?php if ($rows === []): ?><p>Aucune demande pour ce filtre.</p><?php endif; ?>
+    <?php if ($rows === []): ?>
+        <div class="empty-state"><?= $icon('inbox') ?>Aucune demande pour ce filtre.</div>
+    <?php else: ?>
+        <div class="catalogue-table-wrap" tabindex="0" role="region" aria-label="<?= $escape($heading) ?>">
+            <table class="catalogue-table" data-paginate>
+                <thead><tr><th>Client</th><th>Prestation</th><?php if (!$quote): ?><th>Créneau</th><?php endif; ?><th>Statut</th><th>Action</th></tr></thead>
+                <tbody>
+                    <?php foreach ($rows as $row): ?>
+                        <tr>
+                            <th scope="row"><span class="person"><span class="avatar"><?= $escape($initials($row['contact_name'])) ?></span><?= $escape($row['contact_name']) ?></span></th>
+                            <td><?= $escape($row['service_name']) ?></td>
+                            <?php if (!$quote): ?><td><?= $row['starts_utc'] ? $escape($dateLabel($row['starts_utc'])) : 'À définir' ?></td><?php endif; ?>
+                            <td><?= $badge($row['status'], $states[$row['status']]) ?></td>
+                            <td><a class="text-link" href="<?= $escape($base . '&id=' . $row['id']) ?>">Ouvrir <?= $icon('chevron-right') ?></a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 <?php else: ?>
-    <p><a class="text-link" href="<?= $escape($base) ?>">← Retour à la liste</a></p>
+    <p><a class="text-link" href="<?= $escape($base) ?>">Retour à la liste</a></p>
     <section class="admin-card">
         <h2><?= $escape($record['contact_name']) ?></h2>
         <dl class="request-summary">

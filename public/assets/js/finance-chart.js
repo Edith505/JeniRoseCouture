@@ -2,11 +2,12 @@
 
 const canvas = document.querySelector('[data-finance-activity]');
 if (canvas && typeof Chart === 'function') {
+    Chart.defaults.font.family = 'Inter, sans-serif';
     const rows = JSON.parse(canvas.dataset.financeActivity);
     const metrics = [
-        ['invoiced_ht', 'Facturé HT', '#896dbb'],
-        ['net_received', 'Encaissement net', '#308099'],
-        ['expenses', 'Dépenses TTC', '#bf487a'],
+        ['invoiced_ht', 'Facturé HT', '#6959e8'],
+        ['net_received', 'Encaissement net', '#198a83'],
+        ['expenses', 'Dépenses TTC', '#d95092'],
     ];
     const euros = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'});
     canvas.parentElement.hidden = false;
@@ -15,17 +16,17 @@ if (canvas && typeof Chart === 'function') {
         data: {
             labels: rows.map(row => row.label),
             datasets: metrics.map(([key, label, color]) => ({
-                label, data: rows.map(row => Number(row[key])), borderColor: color, backgroundColor: color,
+                label, tension: .28, borderWidth: 2, pointRadius: 2, pointHoverRadius: 5, data: rows.map(row => Number(row[key])), borderColor: color, backgroundColor: color,
             })),
         },
         options: {
             maintainAspectRatio: false,
-            animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {duration: 320},
             scales: {
                 x: {ticks: {maxTicksLimit: 8}, grid: {display: false}},
                 y: {ticks: {callback: value => euros.format(value)}},
             },
-            plugins: {legend: {position: 'bottom'}},
+            plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}}, tooltip: {cornerRadius: 9, padding: 12}},
         },
     });
     document.querySelector('.dashboard-data').open = false;

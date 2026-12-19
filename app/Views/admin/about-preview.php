@@ -1,5 +1,4 @@
 <div class="catalogue-toolbar">
-    <h1>Aperçu du brouillon</h1>
     <a class="text-link" href="/index.php?route=admin-a-propos">Revenir à l’éditeur</a>
 </div>
 <p>Ces changements deviennent visibles sur le site après publication.</p>

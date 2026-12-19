@@ -73,7 +73,7 @@ La session expire après 30 minutes d’inactivité ou 8 heures au total. Le for
 
 ## Gabarits et ressources visuelles
 
-Les éléments partagés se trouvent dans `app/Views/partials/`. La feuille `public/assets/css/atelier.css` contient le socle commun et les styles de l’administration. Les pages publiques chargent en plus `public/assets/css/public.css` et `public/assets/js/public.js`. Les polices Inter et Playfair Display et leurs licences sont servies localement.
+Les éléments partagés se trouvent dans `app/Views/partials/`. La connexion et les écrans de gestion utilisent uniquement `public/assets/css/admin.css`, avec Inter et les icônes Lucide locales. Les pages publiques chargent `public/assets/css/atelier.css`, `public/assets/css/public.css` et `public/assets/js/public.js`. Les polices Inter et Playfair Display et leurs licences sont servies localement.
 
 ## Pages publiques
 

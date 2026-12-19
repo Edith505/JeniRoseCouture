@@ -6,7 +6,6 @@ $e = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_Q
 $errors = ['lease_expired' => 'Délai de traitement dépassé', 'smtp_failed' => 'Échec SMTP',
     'attachment_missing' => 'Pièce jointe introuvable', 'obsolete' => 'Message devenu obsolète'];
 ?>
-<h1>Notifications</h1>
 <p><strong><?= $e($mode) ?></strong> · <?= count($rows) ?> résultat<?= count($rows) === 1 ? '' : 's' ?> dans les 100 derniers messages du filtre.</p>
 <?php if ($saved): ?><p class="catalogue-success" role="status">Changement enregistré.</p><?php endif; ?>
 <?php if ($notice !== null): ?><p class="form-message" role="alert"><?= $e($notice) ?></p><?php endif; ?>
@@ -23,9 +22,9 @@ $errors = ['lease_expired' => 'Délai de traitement dépassé', 'smtp_failed' =>
     <button class="action action-outline">Filtrer</button>
 </form>
 <?php if ($rows === []): ?>
-    <p>Aucune notification pour ce filtre.</p>
+    <p class="empty-state">Aucune notification pour ce filtre.</p>
 <?php else: ?>
-    <ul class="catalogue-category-list sales-list notification-list" role="list">
+    <ul class="catalogue-category-list sales-list notification-list" data-paginate role="list">
         <?php foreach ($rows as $row): ?>
             <li>
                 <div>
@@ -33,7 +32,7 @@ $errors = ['lease_expired' => 'Délai de traitement dépassé', 'smtp_failed' =>
                     <span><?= $e($row['recipient']) ?></span>
                 </div>
                 <div>
-                    <?= $e(Outbox::STATES[$row['status']]) ?> · <?= (int) $row['attempts'] ?> tentative(s)<br>
+                    <?= $badge($row['status'], Outbox::STATES[$row['status']]) ?> · <?= (int) $row['attempts'] ?> tentative(s)<br>
                     <small><?= $e($row['sent_at'] === null ? 'Disponible à partir du ' . RequestInput::label($row['available_at'])
                         : 'Envoyée le ' . RequestInput::label($row['sent_at'])) ?></small>
                     <?php if (isset($errors[$row['error_code']])): ?><br><small><?= $errors[$row['error_code']] ?></small><?php endif; ?>

@@ -107,3 +107,11 @@
 - PHP 8.5.4, 88 fichiers vérifiés. Apache et Chrome à 320, 390, 768, 1024 et 1440 px. Affichage, présélection, progression, retour, validation conditionnelle du téléphone, limite de trois photos, aperçu et retrait vérifiés. Les champs du devis sont accessibles sans JavaScript.
 - Tests d’écriture avec données fictives et MySQL 8.4 isolé. Demande manuelle en attente, devis et photos WebP, filtre du lieu, modification avant confirmation, date en heure de Paris, demandes concurrentes, reprise après conflit, accès anonyme à une pièce jointe, rejet CSRF, fichier incorrect et limitation HTTP 429 vérifiés. Deux séries concurrentes ont abouti chacune à une réservation unique. Notifications uniquement mises en file.
 - Prochaine étape après validation de la phase 3, modernisation de l’administration. La compatibilité en exécution sous PHP 8.3 reste à vérifier.
+
+## Refonte de l’administration · phase 4
+
+- Phase 3 validée et publiée sur master au commit 515704a. Phase 4 locale en attente de validation.
+- Navigation par permission, compte, indicateurs, périodes, graphiques et listes modernisés. Les listes sont découpées en pages de dix au sein des résultats déjà renvoyés par le serveur. Sans JavaScript, les résultats restent visibles et les tableaux détaillent les graphiques.
+- PHP 8.5.4, contrôle de syntaxe des 89 fichiers PHP. Connexion disponible sous Apache. Tests fonctionnels sur serveur PHP et MySQL 8.4 isolé avec données fictives. Accès anonyme, trois rôles avec droits distincts, refus HTTP 403, CSRF, création de client, déconnexion, indicateur de dépense et exports CSV et PDF vérifiés.
+- Chrome, 21 vues ou variantes à 320, 390, 768, 1024 et 1440 px sans débordement global. Contrôles du volet mobile au clavier, de la pagination, des périodes, des graphiques, du refus d’archivage et du menu utilisateur.
+- Exécution sous PHP 8.3 et cycle complet d’émission des factures et avoirs à revérifier. Aucune modification des calculs, règles de réservation ou tables applicatives.
