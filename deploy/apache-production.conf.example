@@ -13,6 +13,7 @@
     SSLCertificateKeyFile "/etc/ssl/jeni/privkey.pem"
     SSLProtocol -all +TLSv1.2 +TLSv1.3
     SetEnv APP_ENV production
+    SetEnv JENI_CLEAN_URLS 1
 
     <Directory "/srv/jeni">
         Require all denied
@@ -22,12 +23,25 @@
         Options None
         Require all granted
         DirectoryIndex index.php
+        FallbackResource /index.php
         AcceptPathInfo On
         LimitRequestBody 8388608
         <FilesMatch "^\.">
             Require all denied
         </FilesMatch>
     </Directory>
+
+    <Directory "/srv/jeni/public/assets">
+        <FilesMatch "\.(woff2|webp|svg)$">
+            Header set Cache-Control "public, max-age=604800"
+        </FilesMatch>
+        <FilesMatch "\.(css|js)$">
+            Header set Cache-Control "public, no-cache"
+        </FilesMatch>
+    </Directory>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml image/svg+xml
+    </IfModule>
 
     # Les paramètres de requête peuvent contenir des identifiants de dossier.
     CustomLog "${APACHE_LOG_DIR}/jeni-access.log" "%a %t %m %U %>s %B"

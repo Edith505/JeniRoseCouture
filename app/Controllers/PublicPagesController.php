@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\About\AboutContent;
 use App\Catalog\Catalogue;
 use App\Database\Connection;
+use App\Http\PublicSite;
 
 final class PublicPagesController
 {
@@ -25,6 +26,22 @@ final class PublicPagesController
 
     public function dispatch(string $path, string $method): bool
     {
+        if (in_array($path, ['/robots.txt', '/sitemap.xml'], true)) {
+            if (!in_array($method, ['GET', 'HEAD'], true)) {
+                http_response_code(405);
+                header('Allow: GET, HEAD');
+                return true;
+            }
+            $robots = $path === '/robots.txt';
+            $body = $robots ? PublicSite::robots() : PublicSite::sitemap();
+            header('Content-Type: ' . ($robots ? 'text/plain' : 'application/xml') . '; charset=UTF-8');
+            header('Cache-Control: no-cache');
+            if ($method === 'GET') {
+                echo $body;
+            }
+            return true;
+        }
+
         if (preg_match('~^/prestations/([a-z0-9-]{1,140})$~D', $path, $match) === 1) {
             return $this->service($match[1], $method);
         }
@@ -89,13 +106,7 @@ final class PublicPagesController
             return false;
         }
 
-        header('Content-Type: image/webp');
-        header('Content-Length: ' . strlen($image));
-        header('X-Content-Type-Options: nosniff');
-        header('Cache-Control: no-cache');
-        if ($method === 'GET') {
-            echo $image;
-        }
+        $this->sendPublicImage($image, $method);
 
         return true;
     }
@@ -118,11 +129,30 @@ final class PublicPagesController
             $heading = $service['name'];
             $intro = $service['description'];
             $activePage = '/prestations';
+            $detailService = $service;
             $contentView = dirname(__DIR__) . '/Views/pages/detail-prestation.php';
             require dirname(__DIR__) . '/Views/partials/public-page.php';
         }
 
         return true;
+    }
+
+    private function sendPublicImage(string $image, string $method): void
+    {
+        // Vérifier la publication en base avant toute réponse, même un 304.
+        $etag = '"' . hash('sha256', $image) . '"';
+        header('Content-Type: image/webp');
+        header('Cache-Control: public, no-cache');
+        header('ETag: ' . $etag);
+        if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+            http_response_code(304);
+            return;
+        }
+
+        header('Content-Length: ' . strlen($image));
+        if ($method === 'GET') {
+            echo $image;
+        }
     }
 
     private function image(int $id, string $method): bool
@@ -138,13 +168,7 @@ final class PublicPagesController
             return false;
         }
 
-        header('Content-Type: image/webp');
-        header('Content-Length: ' . strlen($image));
-        header('X-Content-Type-Options: nosniff');
-        header('Cache-Control: no-cache');
-        if ($method === 'GET') {
-            echo $image;
-        }
+        $this->sendPublicImage($image, $method);
 
         return true;
     }

@@ -16,11 +16,11 @@ $navigation = [
         </button>
         <nav id="navigation" class="public-nav" aria-label="Navigation principale">
             <?php foreach ($navigation as $pagePath => $linkLabel): ?>
-                <a href="<?= $pagePath === '/' ? '/' : '/index.php' . $pagePath ?>"
+                <a href="<?= \App\Http\PublicSite::path($pagePath) ?>"
                     <?= $pagePath === ($activePage ?? null) ? 'aria-current="page"' : '' ?>><?= $linkLabel ?></a>
             <?php endforeach; ?>
         </nav>
-        <a href="/index.php/reservation" class="action action-primary header-book"
+        <a href="<?= $publicBase ?>/reservation" class="action action-primary header-book"
             <?= ($activePage ?? null) === '/reservation' ? 'aria-current="page"' : '' ?>>
             <?php require __DIR__ . '/calendar.php'; ?>
             <span>Prendre rendez-vous</span>

@@ -102,3 +102,9 @@
 - Sessions distinctes, HTTPS obligatoire hors du mode local, protections HTTP et CSP des graphiques. Accès aux PDF et photos lié à la session et au document.
 - Filtrage de l’historique client par permission, lecture des seules coordonnées utiles à la facturation, contrôle des fichiers et des identifiants, protection contre les doubles créations de commandes.
 - PHPMailer 7.5.0 et phpdotenv 5.8.1. Ajout du test de sécurité, des exemples de configuration de production et d’une sauvegarde MySQL chiffrée.
+
+## Refonte · phase 7
+
+- Titres et descriptions par page, Open Graph, favicon, URL canoniques, données structurées et plan XML des pages publiques. URL courtes activables dans Apache, anciennes routes conservées.
+- Vignettes WebP, chargement conditionnel de la galerie, allègement de la feuille publique, stabilisation du menu mobile et restitution du focus après consultation d’une image.
+- Réutilisation de la configuration et des connexions publiques, sélection limitée sur l’accueil et revalidation des images publiques. Guide et tests de référencement.

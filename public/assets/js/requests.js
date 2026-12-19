@@ -36,6 +36,7 @@ function setupPhotos(input) {
             const image = document.createElement('img');
             image.src = URL.createObjectURL(file);
             image.alt = file.name;
+            image.width = image.height = 120;
             item.append(image);
             if (typeof DataTransfer === 'function') {
                 const remove = document.createElement('button');

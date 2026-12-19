@@ -6,13 +6,15 @@ namespace App\Controllers;
 
 use App\About\AboutContent;
 use App\Catalog\Catalogue;
+use App\Database\Connection;
 
 final class HomeController
 {
     public function index(): void
     {
-        $services = array_slice(Catalogue::published(), 0, 3);
-        $atelier = AboutContent::published();
+        $db = Connection::open();
+        $services = Catalogue::published(connection: $db, featured: true);
+        $atelier = AboutContent::published($db);
         $storyIntro = '';
         $skills = [];
         if ($atelier && !$atelier['is_demo']) {

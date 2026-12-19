@@ -6,11 +6,11 @@ $value = static fn (string $key): string => $escape($values[$key] ?? '');
 $invalid = static fn (string $field): string => $invalidField === $field
     ? 'aria-invalid="true" aria-describedby="request-error"' : '';
 $serviceParam = $selected ? rawurlencode($selected['slug']) : '';
-$manualUrl = '/index.php/reservation' . ($selected ? '?service=' . $serviceParam : '');
+$manualUrl = \App\Http\PublicSite::prefix() . '/reservation' . ($selected ? '?service=' . $serviceParam : '');
 if ($automatic && $selected && $pending && $values && $pending['service'] === (int) $selected['id']) {
     $manualUrl .= '&edit=1';
 }
-$automaticUrl = '/index.php/reservation?mode=automatic' . ($selected ? '&service=' . $serviceParam : '');
+$automaticUrl = \App\Http\PublicSite::prefix() . '/reservation?mode=automatic' . ($selected ? '&service=' . $serviceParam : '');
 require dirname(__DIR__) . '/partials/document-start.php';
 require dirname(__DIR__) . '/partials/public-header.php';
 ?>
@@ -22,8 +22,8 @@ require dirname(__DIR__) . '/partials/public-header.php';
             <p><?= $quote
                 ? 'Décrivez votre pièce et les détails qui comptent pour vous. Une photo peut nous aider à comprendre la coupe ou la finition souhaitée.'
                 : 'Indiquez vos disponibilités à l’atelier ou choisissez directement un créneau pour votre prestation.' ?></p>
-            <img src="/assets/images/<?= $quote ? 'galerie-matieres' : 'galerie-geste' ?>.webp" width="960" height="640" alt="">
-            <a class="text-link" href="/index.php/<?= $quote ? 'reservation' : 'devis' ?><?= $selected ? '?service=' . $serviceParam : '' ?>">
+            <img src="/assets/images/<?= $quote ? 'galerie-matieres' : 'galerie-geste' ?>.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+            <a class="text-link" href="<?= $publicBase ?>/<?= $quote ? 'reservation' : 'devis' ?><?= $selected ? '?service=' . $serviceParam : '' ?>">
                 <?= $quote ? 'Prendre rendez-vous' : 'Demander un devis' ?> <span aria-hidden="true">→</span>
             </a>
         </header>
@@ -55,7 +55,7 @@ require dirname(__DIR__) . '/partials/public-header.php';
                     <?php require dirname(__DIR__) . '/partials/booking-review.php'; ?>
                 <?php elseif ($services === []): ?>
                     <p>Aucune prestation disponible pour le moment.</p>
-                    <a class="text-link" href="/index.php/contact">Consulter la page Contact</a>
+                    <a class="text-link" href="<?= $publicBase ?>/contact">Consulter la page Contact</a>
                 <?php else: ?>
                     <?php if (!$quote): ?>
                         <nav class="booking-options" aria-label="Mode de rendez-vous">
@@ -64,7 +64,7 @@ require dirname(__DIR__) . '/partials/public-header.php';
                         </nav>
                     <?php endif; ?>
                     <?php if ($automatic && !$selected): ?>
-                        <form method="get" class="request-fields" action="/index.php/reservation">
+                        <form method="get" class="request-fields" action="<?= $publicBase ?>/reservation">
                             <input type="hidden" name="mode" value="automatic">
                             <h2>Quelle prestation souhaitez-vous ?</h2>
                             <?php require dirname(__DIR__) . '/partials/request-service.php'; ?>
@@ -74,7 +74,7 @@ require dirname(__DIR__) . '/partials/public-header.php';
                         <?php if ($automatic): ?>
                             <div class="selected-service">
                                 <strong><?= $escape($selected['name']) ?></strong>
-                                <a href="/index.php/reservation?mode=automatic">Changer</a>
+                                <a href="<?= $publicBase ?>/reservation?mode=automatic">Changer</a>
                             </div>
                         <?php endif; ?>
                         <?php if ($automatic && !$slots): ?>

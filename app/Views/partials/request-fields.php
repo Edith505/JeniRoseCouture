@@ -55,7 +55,7 @@
                 <small id="photo-help">Jusqu’à 3 images JPEG, PNG ou WebP de 2 Mio chacune. Cadrez la pièce seule, sans visage ni document personnel.</small>
                 <input class="field-input" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple
                     <?= $invalidField === 'photos' ? 'aria-invalid="true" aria-describedby="photo-help request-error"' : 'aria-describedby="photo-help"' ?>>
-                <p class="photo-status" role="status"></p>
+                <p class="photo-status" role="status" aria-atomic="true"></p>
                 <ul class="photo-previews" aria-label="Aperçu des photos"></ul>
             </div>
         <?php endif; ?>
@@ -77,7 +77,7 @@
             </label>
         <?php endif; ?>
         <label>Téléphone <small id="phone-hint"><?= $quote ? '(requis pour un rappel)' : '(facultatif)' ?></small>
-            <input class="field-input" type="tel" name="phone" value="<?= $value('phone') ?>" maxlength="40" autocomplete="tel" <?= $invalid('phone') ?>>
+            <input class="field-input" type="tel" name="phone" aria-describedby="phone-hint<?= $invalidField === 'phone' ? ' request-error' : '' ?>" value="<?= $value('phone') ?>" maxlength="40" autocomplete="tel" <?= $invalidField === 'phone' ? 'aria-invalid="true"' : '' ?>>
         </label>
     </section>
     <?php if (!$automatic): ?>
@@ -91,7 +91,7 @@
         Jeni Rose Couture utilise vos coordonnées et les détails du projet pour <?= $quote ? 'préparer votre devis et vous répondre' : 'organiser votre rendez-vous et vous recontacter' ?>.
         Les champs obligatoires permettent de traiter votre demande.
         <?php if ($quote): ?>Vos photos sont facultatives et restent privées.<?php endif; ?>
-        <a href="/index.php/confidentialite">Utilisation des données et exercice de vos droits</a>.
+        <a href="<?= $publicBase ?>/confidentialite">Utilisation des données et exercice de vos droits</a>.
     </p>
     <div class="request-buttons">
         <button type="button" class="text-link previous" hidden>← Retour</button>

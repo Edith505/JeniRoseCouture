@@ -4,5 +4,5 @@
     '/cookies' => 'Cookies et sessions',
     '/cgv' => 'Conditions de vente',
 ] as $legalPath => $legalLabel): ?>
-    <a href="/index.php<?= $legalPath ?>"<?= ($activePage ?? '') === $legalPath ? ' aria-current="page"' : '' ?>><?= $legalLabel ?></a>
+    <a href="<?= $publicBase . $legalPath ?>"<?= ($activePage ?? '') === $legalPath ? ' aria-current="page"' : '' ?>><?= $legalLabel ?></a>
 <?php endforeach; ?>

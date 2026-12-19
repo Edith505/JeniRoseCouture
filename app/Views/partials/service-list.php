@@ -7,7 +7,7 @@
             <?php
             $imageUrl = \App\Catalog\Catalogue::imageUrl($service);
             $slug = rawurlencode($service['slug']);
-            $detailUrl = '/index.php/prestations/' . $slug;
+            $detailUrl = $publicBase . '/prestations/' . $slug;
             $name = htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8');
             ?>
             <li class="service-card">
@@ -15,7 +15,7 @@
                     <?php if ($imageUrl !== null): ?>
                         <div class="service-photo">
                             <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>"
-                                width="480" height="360" loading="lazy" decoding="async" alt="">
+                                width="480" height="360" loading="<?= $activePage === '/prestations' && $service === $services[0] ? 'eager' : 'lazy' ?>" decoding="async" alt="">
                         </div>
                     <?php endif; ?>
                     <<?= $headingTag ?>><?= $name ?> <span aria-hidden="true">↗</span></<?= $headingTag ?>>
@@ -25,11 +25,11 @@
                     <strong><?php require __DIR__ . '/service-price.php'; ?></strong>
                 <?php endif; ?>
                 <?php if ($service['id'] !== null && $service['action_intent'] === 'appointment'): ?>
-                    <a class="text-link" href="/index.php/reservation?service=<?= $slug ?>" aria-label="Prendre rendez-vous pour <?= $name ?>">Prendre rendez-vous</a>
+                    <a class="text-link" href="<?= $publicBase ?>/reservation?service=<?= $slug ?>" aria-label="Prendre rendez-vous pour <?= $name ?>">Prendre rendez-vous</a>
                 <?php elseif ($service['id'] !== null && $service['action_intent'] === 'quote'): ?>
-                    <a class="text-link" href="/index.php/devis?service=<?= $slug ?>" aria-label="Demander un devis pour <?= $name ?>">Demander un devis</a>
+                    <a class="text-link" href="<?= $publicBase ?>/devis?service=<?= $slug ?>" aria-label="Demander un devis pour <?= $name ?>">Demander un devis</a>
                 <?php else: ?>
-                    <a class="text-link" href="<?= $detailUrl ?>">En savoir plus</a>
+                    <a class="text-link" href="<?= $detailUrl ?>" aria-label="En savoir plus sur <?= $name ?>">En savoir plus</a>
                 <?php endif; ?>
             </li>
         <?php endforeach; ?>

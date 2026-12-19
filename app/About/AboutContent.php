@@ -55,10 +55,10 @@ final class AboutContent
         ];
     }
 
-    public static function published(): ?array
+    public static function published(?PDO $connection = null): ?array
     {
         try {
-            return (new self(Connection::open()))->page('published');
+            return (new self($connection ?? Connection::open()))->page('published');
         } catch (PDOException $error) {
             if (($error->errorInfo[1] ?? null) === 1146) {
                 return null;

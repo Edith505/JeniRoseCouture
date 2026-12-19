@@ -36,10 +36,10 @@ final class PublicRequestsController
         $quote = $path === '/devis';
         $automatic = !$quote && ($_GET['mode'] ?? '') === 'automatic';
         $scope = $quote ? 'quote' : ($automatic ? 'automatic' : 'appointment');
-        $formPath = '/index.php' . $path . ($automatic ? '?mode=automatic' : '');
+        $formPath = \App\Http\PublicSite::path($path) . ($automatic ? '?mode=automatic' : '');
         $database = Connection::open();
         $requests = new ClientRequests($database);
-        $services = array_values(array_filter(Catalogue::published(), static fn (array $service): bool => $service['id'] !== null));
+        $services = array_values(array_filter(Catalogue::published(connection: $database), static fn (array $service): bool => $service['id'] !== null));
         $csrf = $_SESSION['tokens'][$scope] ??= bin2hex(random_bytes(32));
         $submission = $_SESSION['submission'][$scope] ??= bin2hex(random_bytes(32));
         $values = [];

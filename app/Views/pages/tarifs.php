@@ -4,7 +4,7 @@
     <dl class="price-list">
         <?php foreach ($services as $service): ?>
             <div>
-                <dt><a href="/index.php/prestations/<?= rawurlencode($service['slug']) ?>">
+                <dt><a href="<?= $publicBase ?>/prestations/<?= rawurlencode($service['slug']) ?>">
                     <?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?>
                 </a></dt>
                 <dd><?php require dirname(__DIR__) . '/partials/service-price.php'; ?></dd>

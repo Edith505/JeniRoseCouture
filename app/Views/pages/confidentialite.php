@@ -1,7 +1,7 @@
 <?php
 $chapters = [
     'responsable' => ['Qui est responsable de vos données ?', [
-        'L’entreprise qui exploite Jeni Rose Couture détermine les usages de vos données. Son identité et son adresse professionnelle doivent figurer dans les <a href="/index.php/mentions-legales">mentions légales</a>.',
+        'L’entreprise qui exploite Jeni Rose Couture détermine les usages de vos données. Son identité et son adresse professionnelle doivent figurer dans les <a href="' . $publicBase . '/mentions-legales">mentions légales</a>.',
     ], 'Identité juridique du responsable, adresse postale, contact dédié aux droits et coordonnées du délégué à la protection des données si un délégué est désigné.'],
     'demandes' => ['Rendez-vous et devis', [
         'Pour organiser un rendez-vous ou étudier un devis, nous avons besoin de votre nom, de votre adresse e-mail et de la prestation souhaitée. Un devis demande aussi une description du projet. Le téléphone est nécessaire si vous choisissez un rappel. Pour une réservation directe, vous devez choisir un créneau. Sans ces éléments, la demande concernée ne peut pas être enregistrée.',
@@ -20,7 +20,7 @@ $chapters = [
     'securite' => ['Comptes et sécurité', [
         'L’accès de l’équipe repose sur des comptes nominatifs, des mots de passe hachés et des permissions par rôle. Les connexions et déconnexions peuvent être journalisées avec l’identifiant interne. Les journaux du serveur peuvent contenir l’adresse IP, l’heure et la ressource demandée.',
         'Pour limiter les envois abusifs et les tentatives de connexion, l’application utilise une empreinte de l’adresse IP et un compteur. Cet usage et la gestion des accès reposent sur l’intérêt légitime de l’atelier à protéger les dossiers et le service.',
-        'Les formulaires utilisent des jetons de sécurité. Les photos de devis et documents de facturation sont soumis à un contrôle d’accès. Le fonctionnement des <a href="/index.php/cookies">cookies de session</a> est détaillé séparément.',
+        'Les formulaires utilisent des jetons de sécurité. Les photos de devis et documents de facturation sont soumis à un contrôle d’accès. Le fonctionnement des <a href="' . $publicBase . '/cookies">cookies de session</a> est détaillé séparément.',
     ], ''],
     'destinataires' => ['Accès, prestataires et transferts', [
         'Les personnes habilitées de l’atelier accèdent aux informations utiles à leurs fonctions. Selon les services retenus, des prestataires d’hébergement, de sauvegarde et d’envoi d’e-mails peuvent traiter certaines données. Les justificatifs peuvent être communiqués aux professionnels comptables mandatés et aux autorités lorsque la loi le prévoit.',

@@ -13,7 +13,7 @@
     </details>
     <details>
         <summary>Comment le prix est-il déterminé ?</summary>
-        <p>Il dépend de la prestation, des matières et de la complexité du travail. La page <a href="/index.php/tarifs">Tarifs</a> indique les modalités de chaque prestation.</p>
+        <p>Il dépend de la prestation, des matières et de la complexité du travail. La page <a href="<?= $publicBase ?>/tarifs">Tarifs</a> indique les modalités de chaque prestation.</p>
     </details>
     <details>
         <summary>Une intervention à domicile est-elle possible ?</summary>

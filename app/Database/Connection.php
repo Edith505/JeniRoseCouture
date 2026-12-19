@@ -10,11 +10,21 @@ use RuntimeException;
 
 final class Connection
 {
+    public static function environment(): Dotenv
+    {
+        static $environment = null;
+        if ($environment === null) {
+            $config = Dotenv::createImmutable(dirname(__DIR__, 2));
+            $config->safeLoad();
+            $environment = $config;
+        }
+
+        return $environment;
+    }
+
     public static function open(): PDO
     {
-        $environment = Dotenv::createImmutable(dirname(__DIR__, 2));
-        $environment->safeLoad();
-        $environment->required([
+        self::environment()->required([
             'DB_HOST',
             'DB_PORT',
             'DB_NAME',

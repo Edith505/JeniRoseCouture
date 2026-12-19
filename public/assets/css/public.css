@@ -413,3 +413,14 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
     .legal-layout { display: block; }
     .legal-copy h2 { break-after: avoid; }
 }
+
+/* Réserver la place des images sans étirer les portraits ni les vignettes. */
+.atelier-intro img, .about-portrait img, .about-entries img { height: auto; }
+.about-entries img { aspect-ratio: 4 / 3; }
+@media (max-width: 1020px) and (scripting: enabled) {
+    .site-header:not(.menu-ready) .public-nav { display: none; }
+}
+@media (forced-colors: active) {
+    .action, .scene-controls button, .photo-viewer button { border: 1px solid ButtonText; }
+    [aria-current="page"] { text-decoration: underline; }
+}

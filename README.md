@@ -22,6 +22,10 @@ php -S 127.0.0.1:8080 -t public public/index.php
 
 Ouvrir ensuite http://127.0.0.1:8080/. Ce serveur est réservé au développement.
 
+## Référencement et performance
+
+Le [guide de référencement](docs/referencement-performance.md) détaille les paramètres de publication, les tests et les mesures. L’indexation est désactivée par défaut. Sur le poste local, exécuter `php bin/seo-local.php` après modification du catalogue pour actualiser les copies du plan et des consignes aux robots. Les routes de production les génèrent à la demande. Lancer `php tests/seo.php` pour contrôler les règles d’indexation.
+
 ## Organisation
 
 - `public/index.php` reçoit les requêtes et sélectionne le traitement.
@@ -81,7 +85,7 @@ Les éléments partagés se trouvent dans `app/Views/partials/`. La connexion et
 
 ## Pages publiques
 
-Les pages secondaires utilisent les chemins Apache sous `/index.php/`. L’accueil présente les trois premières prestations publiées selon l’ordre du catalogue. Le lien « Toutes les prestations » ouvre le catalogue complet. Les cartes masquent les montants de démonstration. Le type d’action détermine le lien vers la demande de devis, la réservation ou la fiche. Le portrait, le début de l’histoire et les compétences de l’accueil proviennent de la version publiée d’À propos.
+En local, les pages secondaires utilisent les chemins Apache sous `/index.php/`. Le modèle de production prend aussi en charge les URL courtes. L’accueil présente les trois premières prestations publiées selon l’ordre du catalogue. Le lien « Toutes les prestations » ouvre le catalogue complet. Les cartes masquent les montants de démonstration. Le type d’action détermine le lien vers la demande de devis, la réservation ou la fiche. Le portrait, le début de l’histoire et les compétences de l’accueil proviennent de la version publiée d’À propos.
 
 Les visuels d’ambiance sont des illustrations générées. Pour remplacer le premier visuel, synchroniser les variantes WebP de `app/Views/home.php` avec le tableau de `setupScene` dans `public/assets/js/public.js`. La liste et les légendes de la galerie sont dans `app/Views/pages/galerie.php`. Avant de présenter de véritables réalisations, vérifier leurs droits de publication et adapter le texte d’attribution.
 

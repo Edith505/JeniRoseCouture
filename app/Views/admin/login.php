@@ -28,7 +28,7 @@ require dirname(__DIR__) . '/partials/document-start.php';
                 <input class="field-input" id="password" name="password" type="password" autocomplete="current-password" required>
             </div>
             <p class="catalogue-note">Un cookie de session et une empreinte de l’adresse IP protègent l’accès au compte.
-                <a class="text-link" href="/index.php/confidentialite#securite">Confidentialité</a>
+                <a class="text-link" href="<?= $publicBase ?>/confidentialite#securite">Confidentialité</a>
             </p>
             <button class="action action-primary" type="submit">Se connecter</button>
         </form>

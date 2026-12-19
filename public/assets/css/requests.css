@@ -1,3 +1,12 @@
+.request-website { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.request-summary { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); gap: .5rem .9rem; margin-block: 1rem; }
+.request-summary dt { font-weight: 700; }
+.request-summary dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 440px) {
+    .request-summary { grid-template-columns: minmax(0, 1fr); }
+    .request-summary dd { margin-bottom: .4rem; }
+}
+
 .request-page {
     background: linear-gradient(116deg, var(--blush), var(--paper) 54%, var(--lilac));
     padding-block: clamp(2.75rem, 5vw, 5.5rem);
@@ -172,3 +181,6 @@
     .request-summary { gap: .32rem; }
     .attachment input::file-selector-button { display: block; margin-bottom: .45rem; }
 }
+.photo-previews img { height: auto; }
+.request-fields input:not([type=radio]), .request-fields textarea, .request-fields select { border-color: #937983; }
+.request-buttons button, .attachment .clear-selection { min-height: 2.75rem; }

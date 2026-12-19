@@ -6,8 +6,9 @@ use App\Controllers\AdminController;
 use App\Controllers\HomeController;
 use App\Controllers\PublicPagesController;
 use App\Controllers\PublicRequestsController;
+use App\Http\PublicSite;
 use App\Http\WebSecurity;
-use Dotenv\Dotenv;
+use App\Database\Connection;
 
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
@@ -19,7 +20,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 header('Content-Type: text/html; charset=UTF-8');
 WebSecurity::headers();
 try {
-    Dotenv::createImmutable(dirname(__DIR__))->safeLoad();
+    Connection::environment();
 } catch (Throwable $error) {
     publicUnavailable($method, $error);
     return;
@@ -33,6 +34,10 @@ if (!WebSecurity::https() && ($_ENV['APP_ENV'] ?? $_SERVER['APP_ENV'] ?? '') !==
         echo 'Connexion HTTPS requise.';
     }
     return;
+}
+
+if (!PublicSite::indexable() || isset($_GET['route'])) {
+    header('X-Robots-Tag: noindex, nofollow');
 }
 
 if (is_string($path) && str_starts_with($path, '/index.php/')) {

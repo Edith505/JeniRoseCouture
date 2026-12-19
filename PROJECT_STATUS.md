@@ -129,3 +129,10 @@
 - Phase 6 locale en attente de validation. [Contrôles, résultats et procédure de reprise](docs/securite-production.md). Aucun déploiement ni opération sur les données réelles.
 - PHP 8.5.4, MySQL 8.4 et Apache local en HTTPS de test. Exercices des permissions, sessions, formulaires, documents, commandes, réservations concurrentes, SMTP local et restauration chiffrée. Après mise à jour des deux dépendances concernées, aucun avis dans le nouvel audit Composer du verrou.
 - À vérifier sur la cible PHP 8.3 et l’hébergement définitif. Actualiser l’outil Composer du poste par le canal de maintenance Ubuntu, renouveler les secrets déjà partagés, définir la gestion des clés et la planification des sauvegardes. Phase 7 après validation.
+
+## Refonte · phase 7 · référencement, performances et accessibilité
+
+- Phase 6 validée et publiée sur master au commit a5fa623. Arbre identique à 136264b.
+- Phase 7 locale. 99 fichiers PHP vérifiés sous PHP 8.5.4. Tests de sécurité et de référencement réussis. Plan local de 15 URL et contrôle de 45 destinations. Les routes courtes et historiques ont été testées dans une copie sous Apache HTTPS avec MySQL isolé.
+- [Mesures et vérifications détaillées](docs/referencement-performance.md). Accueil à 1 440 px, environ 18 % de ressources transférées en moins. Vérifications automatiques d’accessibilité sur 20 pages à deux largeurs, interactions sur cinq largeurs. Aucun déploiement ni activation d’indexation.
+- Validation de la phase 7 attendue avant la phase 8. Restent notamment la confirmation du domaine et des contenus, l’audit manuel d’accessibilité, les mesures de terrain et la vérification sur PHP 8.3.

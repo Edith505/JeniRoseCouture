@@ -14,7 +14,7 @@ $chapters = [
         'Les polices <a href="/assets/fonts/inter-OFL.txt">Inter</a> et <a href="/assets/fonts/playfair-display-OFL.txt">Playfair Display</a> sont distribuées sous licence Open Font License. Les icônes de gestion proviennent de <a href="/assets/lucide-LICENSE.txt">Lucide</a>.',
     ], 'Auteurs et licences des visuels et du logo, crédits requis, droits de diffusion du portrait et autorisations des personnes représentées.'],
     'contact' => ['Demandes et réclamations', [
-        'Pour une question sur vos données, consultez la rubrique <a href="/index.php/confidentialite#droits">Exercer vos droits</a>. Pour une difficulté liée à une prestation, consultez les <a href="/index.php/cgv#reclamations">modalités de réclamation et de médiation</a>.',
+        'Pour une question sur vos données, consultez la rubrique <a href="' . $publicBase . '/confidentialite#droits">Exercer vos droits</a>. Pour une difficulté liée à une prestation, consultez les <a href="' . $publicBase . '/cgv#reclamations">modalités de réclamation et de médiation</a>.',
     ], 'Coordonnées du service chargé des réclamations et du médiateur compétent.'],
 ];
 require dirname(__DIR__) . '/partials/legal-document.php';

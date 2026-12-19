@@ -5,7 +5,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $preview = $preview ?? false;
 $photoUrl = static fn (string $key): string => $preview
     ? '/index.php?route=admin-a-propos-image&amp;key=' . rawurlencode($key)
-    : '/index.php/a-propos/photo/' . rawurlencode($key);
+    : $publicBase . '/a-propos/photo/' . rawurlencode($key);
 $sections = $content['sections'];
 uasort($sections, static fn (array $left, array $right): int => $left['order'] <=> $right['order']);
 $groups = [];
@@ -21,7 +21,7 @@ foreach ($content['entries'] as $entry) {
 <div class="about-layout<?= $content['has_portrait'] ? ' about-with-portrait' : '' ?>">
     <?php if ($content['has_portrait']): ?>
         <figure class="about-portrait">
-            <img src="<?= $photoUrl('portrait') ?>" alt="Portrait de <?= $escape($content['display_name']) ?>">
+            <img src="<?= $photoUrl('portrait') ?>" width="480" height="600" alt="Portrait de <?= $escape($content['display_name']) ?>">
             <figcaption><?= $escape($content['display_name']) ?></figcaption>
         </figure>
     <?php endif; ?>
@@ -50,7 +50,7 @@ foreach ($content['entries'] as $entry) {
                         <?php foreach ($entries as $entry): ?>
                             <li>
                                 <?php if ($entry['has_image']): ?>
-                                    <img src="<?= $photoUrl($entry['entry_key']) ?>" loading="lazy"
+                                    <img src="<?= $photoUrl($entry['entry_key']) ?>" width="480" height="360" decoding="async" loading="lazy"
                                         alt="<?= $section === 'photo' ? $escape($entry['title']) : '' ?>">
                                 <?php endif; ?>
                                 <h3><?= $escape($entry['title']) ?></h3>
@@ -75,6 +75,6 @@ foreach ($content['entries'] as $entry) {
                 <?php endif; ?>
             </section>
         <?php endforeach; ?>
-        <p class="page-actions"><a class="action action-outline" href="/index.php/prestations">Voir les prestations</a></p>
+        <p class="page-actions"><a class="action action-outline" href="<?= $publicBase ?>/prestations">Voir les prestations</a></p>
     </div>
 </div>

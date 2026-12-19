@@ -12,3 +12,7 @@
 *.pem
 *.key
 *.log
+
+# Copies locales uniquement, les routes de production restent dynamiques.
+/public/sitemap.xml
+/public/robots.txt

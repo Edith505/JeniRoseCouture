@@ -42,13 +42,13 @@ final class Catalogue
     {
     }
 
-    public static function published(?string $slug = null): array
+    public static function published(?string $slug = null, ?PDO $connection = null, bool $featured = false): array
     {
         try {
-            $db = Connection::open();
+            $db = $connection ?? Connection::open();
             $sql = self::SELECT . ' WHERE c.is_enabled = 1 AND services.is_enabled = 1 AND services.archived_at IS NULL';
             $query = $db->prepare($sql . ($slug === null ? '' : ' AND services.slug = ?')
-                . ' ORDER BY c.sort_order, services.sort_order, services.id');
+                . ' ORDER BY c.sort_order, services.sort_order, services.id' . ($featured ? ' LIMIT 3' : ''));
             $query->execute($slug === null ? [] : [$slug]);
 
             return $query->fetchAll();
@@ -60,6 +60,9 @@ final class Catalogue
             }
             // Keep the design preview available until the catalogue migration is applied.
             $services = DemoCatalogue::services();
+            if ($featured && $slug === null) {
+                return array_slice($services, 0, 3);
+            }
 
             return $slug === null ? $services : array_values(array_filter(
                 $services,
@@ -195,7 +198,7 @@ final class Catalogue
     public static function imageUrl(array $service): ?string
     {
         if ($service['has_upload']) {
-            return '/index.php/prestations-image/' . (int) $service['id'];
+            return \App\Http\PublicSite::prefix() . '/prestations-image/' . (int) $service['id'];
         }
 
         return $service['asset_name'] === null ? null : '/assets/images/' . rawurlencode($service['asset_name']);
