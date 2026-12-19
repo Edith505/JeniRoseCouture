@@ -79,3 +79,9 @@
 - Nouveau menu mobile et galerie accessible avec navigation au clavier, réduction des animations et liens utilisables sans JavaScript.
 - Cartes photographiques, tarifs confirmés et liens contextualisés vers les formulaires. Mise à jour des gabarits publics, de la FAQ, de la page Contact et du pied de page.
 - Correction du focus à l’ouverture du menu et du repli de la navigation sans JavaScript, vérifiée dans Chrome.
+
+## Refonte · phase 3
+
+- Formulaires publics par étapes, contrôle des champs et récapitulatif avant envoi. La sélection d’une prestation est reprise lors du passage à la consultation des disponibilités.
+- Filtrage des créneaux par lieu, résumé modifiable et conservation des coordonnées après un conflit à la confirmation.
+- Aperçu et retrait des photographies de devis avant l’envoi, indication du champ à corriger et confirmations distinctes selon le type de demande.

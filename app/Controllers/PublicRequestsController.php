@@ -8,6 +8,7 @@ use App\Auth\AttemptLimiter;
 use App\Catalog\Catalogue;
 use App\Database\Connection;
 use App\Requests\ClientRequests;
+use App\Requests\FieldError;
 use App\Requests\RequestInput;
 use DomainException;
 use RuntimeException;
@@ -53,9 +54,15 @@ final class PublicRequestsController
         $submission = $_SESSION['submission'][$scope] ??= bin2hex(random_bytes(32));
         $values = [];
         $message = null;
+        $invalidField = null;
         $review = null;
         $selected = null;
+        $pending = $_SESSION['booking_review'] ?? null;
+        $confirming = $automatic && $method === 'POST' && ($_POST['intent'] ?? '') === 'confirm';
         $selector = $_POST['service'] ?? $_GET['service'] ?? '';
+        if ($confirming && $pending !== null) {
+            $selector = (string) $pending['service'];
+        }
         foreach ($services as $service) {
             if ((string) $service['id'] === $selector || $service['slug'] === $selector) {
                 $selected = $service;
@@ -64,6 +71,7 @@ final class PublicRequestsController
         }
 
         $done = $method === 'GET' && isset($_SESSION['done'][$scope]);
+        $confirmedTime = $done && $automatic ? $_SESSION['done'][$scope] : null;
         unset($_SESSION['done'][$scope]);
         if ($method === 'POST') {
             $provided = $_POST['csrf'] ?? null;
@@ -73,8 +81,7 @@ final class PublicRequestsController
             } else {
                 $values = array_filter($_POST, 'is_string');
                 try {
-                    if ($automatic && ($_POST['intent'] ?? '') === 'confirm') {
-                        $pending = $_SESSION['booking_review'] ?? null;
+                    if ($confirming) {
                         $reviewKey = $_POST['review_key'] ?? null;
                         if (!is_array($pending) || $pending['expires'] < time()
                             || !is_string($reviewKey) || !hash_equals($pending['key'], $reviewKey)
@@ -82,11 +89,12 @@ final class PublicRequestsController
                             throw new DomainException('Le récapitulatif a expiré. Choisissez de nouveau un créneau.');
                         }
 
+                        $values = self::reviewValues($pending);
                         self::limit($database);
                         $requests->book($pending['service'], $pending['slot'], true, $pending['contact'], $pending['notes'], $pending['key']);
                     } else {
                         if ($selected === null) {
-                            throw new DomainException('Choisissez une prestation.');
+                            throw new FieldError('service', 'Choisissez une prestation.');
                         }
                         $contact = RequestInput::contact($_POST);
                         $notes = RequestInput::text($_POST, 'notes', 3000, $quote ? 'Projet' : 'Informations complémentaires', $quote);
@@ -96,22 +104,31 @@ final class PublicRequestsController
                             $slot = RequestInput::id($_POST['slot'] ?? null);
                             $available = $slot === null ? null : ($requests->openings($selected, slotId: $slot)[0] ?? null);
                             if ($available === null) {
-                                throw new DomainException('Choisissez un créneau encore disponible.');
+                                throw new FieldError('slot', 'Sélectionnez un créneau disponible pour continuer.');
                             }
                             $reviewKey = bin2hex(random_bytes(32));
                             $_SESSION['booking_review'] = [
                                 'service' => $serviceId, 'slot' => $slot, 'contact' => $contact,
-                                'notes' => $notes, 'key' => $reviewKey, 'expires' => time() + 900,
+                                'notes' => $notes, 'starts_utc' => $available['starts_utc'],
+                                'key' => $reviewKey, 'expires' => time() + 900,
                             ];
                             $review = $available;
                         } else {
                             self::limit($database);
                             if ($quote) {
                                 $channel = $_POST['channel'] ?? '';
-                                if (!in_array($channel, ['email', 'phone'], true) || ($channel === 'phone' && $contact[2] === '')) {
-                                    throw new DomainException('Choisissez un mode de contact avec les coordonnées correspondantes.');
+                                if (!in_array($channel, ['email', 'phone'], true)) {
+                                    throw new FieldError('channel', 'Choisissez votre mode de contact.');
                                 }
-                                $requests->submitQuote($serviceId, $contact, $channel, $notes, RequestInput::photos($_FILES['photos'] ?? null), $submission);
+                                if ($channel === 'phone' && $contact[2] === '') {
+                                    throw new FieldError('phone', 'Indiquez un numéro pour être contacté par téléphone.');
+                                }
+                                try {
+                                    $photos = RequestInput::photos($_FILES['photos'] ?? null);
+                                } catch (DomainException $error) {
+                                    throw new FieldError('photos', $error->getMessage());
+                                }
+                                $requests->submitQuote($serviceId, $contact, $channel, $notes, $photos, $submission);
                             } else {
                                 $requests->book($serviceId, null, false, $contact, $notes, $submission);
                             }
@@ -123,7 +140,7 @@ final class PublicRequestsController
                             unset($_SESSION['booking_review']);
                         }
                         unset($_SESSION['tokens'][$scope], $_SESSION['submission'][$scope]);
-                        $_SESSION['done'][$scope] = true;
+                        $_SESSION['done'][$scope] = $automatic ? ($pending['starts_utc'] ?? true) : true;
                         header('Location: ' . $formPath, true, 303);
                         return;
                     }
@@ -132,16 +149,21 @@ final class PublicRequestsController
                         http_response_code(422);
                     }
                     $message = $error->getMessage();
+                    if ($error instanceof FieldError) {
+                        $invalidField = $error->field;
+                    }
+                    if ($quote && !empty($_FILES['photos']['name'][0])) {
+                        $message .= ' Sélectionnez à nouveau vos photos avant l’envoi.';
+                    }
                 }
             }
         }
 
-        if ($automatic && $method === 'GET' && ($_GET['edit'] ?? '') === '1') {
-            $pending = $_SESSION['booking_review'] ?? null;
-            if (is_array($pending) && $pending['expires'] >= time()) {
-                [$values['name'], $values['email'], $values['phone'], $values['preference']] = $pending['contact'];
-                $values['notes'] = $pending['notes'];
-                $values['slot'] = (string) $pending['slot'];
+        if (!$quote && $method === 'GET' && ($_GET['edit'] ?? '') === '1') {
+            if ($pending !== null && $pending['service'] === (int) ($selected['id'] ?? 0)) {
+                $values = self::reviewValues($pending);
+            } else {
+                $message = 'Le récapitulatif a expiré. Veuillez remplir à nouveau le formulaire.';
             }
         }
 
@@ -149,9 +171,16 @@ final class PublicRequestsController
         $activePage = $path;
         $heading = $quote ? 'Demander un devis' : 'Prendre rendez-vous';
         $title = $heading . ' | Jeni Rose Couture';
-        $intro = $quote ? 'Décrivez la pièce à créer, retoucher ou réparer.' : 'Choisissez une réservation en ligne ou envoyez une demande de rendez-vous.';
-        $contentView = dirname(__DIR__) . '/Views/pages/request-form.php';
-        require dirname(__DIR__) . '/Views/partials/public-page.php';
+        require dirname(__DIR__) . '/Views/pages/request-form.php';
+    }
+
+    private static function reviewValues(array $pending): array
+    {
+        [$name, $email, $phone, $preference] = $pending['contact'];
+        return [
+            'name' => $name, 'email' => $email, 'phone' => $phone, 'preference' => $preference,
+            'notes' => $pending['notes'], 'slot' => (string) $pending['slot'],
+        ];
     }
 
     private static function limit(\PDO $database): void

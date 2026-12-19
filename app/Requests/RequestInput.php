@@ -15,11 +15,14 @@ final class RequestInput
     {
         $value = $input[$key] ?? '';
         if (!is_string($value) || !mb_check_encoding($value, 'UTF-8') || str_contains($value, "\0")) {
-            throw new DomainException("$label : valeur invalide.");
+            throw new FieldError($key, "Vérifiez le champ « $label ».");
         }
         $value = trim($value);
-        if (mb_strlen($value) > $limit || ($required && $value === '')) {
-            throw new DomainException("$label : champ manquant ou trop long.");
+        if ($required && $value === '') {
+            throw new FieldError($key, "Renseignez le champ « $label ».");
+        }
+        if (mb_strlen($value) > $limit) {
+            throw new FieldError($key, "Limitez le champ « $label » à $limit caractères.");
         }
 
         return $value;
@@ -35,12 +38,12 @@ final class RequestInput
         $email = self::text($input, 'email', 254, 'Adresse e-mail', true);
         $phone = self::text($input, 'phone', 40, 'Téléphone');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new DomainException('Saisissez une adresse e-mail valide.');
+            throw new FieldError('email', 'Saisissez une adresse e-mail valide.');
         }
         if ($phone !== '' && (preg_match('/^\+?[0-9 .()\-]{6,39}$/D', $phone) !== 1
             || preg_match_all('/\d/', $phone) < 6)
         ) {
-            throw new DomainException('Saisissez un numéro de téléphone valide.');
+            throw new FieldError('phone', 'Saisissez un numéro de téléphone valide.');
         }
 
         return [

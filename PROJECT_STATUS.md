@@ -99,3 +99,11 @@
 - Apache et MySQL locaux, PHP 8.5.4. Syntaxe vérifiée sur 84 fichiers, connexion PDO réussie, 39 liens et ressources internes en HTTP 200, page inconnue en 404 et trois routes privées redirigées vers la connexion.
 - Chrome à 320, 390, 768, 1024 et 1440 px. Quatorze pages ou variantes par largeur, dont les deux modes de réservation et la connexion. Aucune barre de défilement horizontale. Menu mobile, retour du focus, galerie au clavier, FAQ, navigation du bandeau et présélection des prestations contrôlés. Vérifications complémentaires avec animations réduites et JavaScript désactivé.
 - Les essais de cette phase s’arrêtent avant la soumission de demandes. Les tests d’écriture des parcours clients relèvent de la phase 3. Exécution sous PHP 8.3 à vérifier. La galerie utilise des illustrations. Coordonnées professionnelles à confirmer.
+
+## Refonte des parcours clients · phase 3
+
+- La version publiée sur GitHub à la fin de la phase 2 (`0f5fe0a`) intègre les notifications de la phase 16. Le contenu a été comparé au commit local `67c5f3d`.
+- Parcours de rendez-vous et de devis, aperçu local des photos, récapitulatifs et messages de confirmation intégrés. Les six prestations de la base locale ont un lieu à confirmer et une durée à renseigner. Pour proposer des créneaux, vérifier le paramétrage du catalogue et du planning avec l’atelier.
+- PHP 8.5.4, 88 fichiers vérifiés. Apache et Chrome à 320, 390, 768, 1024 et 1440 px. Affichage, présélection, progression, retour, validation conditionnelle du téléphone, limite de trois photos, aperçu et retrait vérifiés. Les champs du devis sont accessibles sans JavaScript.
+- Tests d’écriture avec données fictives et MySQL 8.4 isolé. Demande manuelle en attente, devis et photos WebP, filtre du lieu, modification avant confirmation, date en heure de Paris, demandes concurrentes, reprise après conflit, accès anonyme à une pièce jointe, rejet CSRF, fichier incorrect et limitation HTTP 429 vérifiés. Deux séries concurrentes ont abouti chacune à une réservation unique. Notifications uniquement mises en file.
+- Prochaine étape après validation de la phase 3, modernisation de l’administration. La compatibilité en exécution sous PHP 8.3 reste à vérifier.

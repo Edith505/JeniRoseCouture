@@ -230,8 +230,7 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .page-photo, .about-portrait img, .info-card { border-radius: var(--radius); }
 .about-entries li, .price-list div:nth-child(even) { background: var(--blush); }
 .about-entries li:nth-child(even), .info-card { background: var(--ice); }
-.price-list, .faq-list, .request-card, .request-modes { margin-inline: auto; }
-.request-modes { max-width: 48rem; }
+.price-list, .faq-list { margin-inline: auto; }
 .price-list dt a { text-underline-offset: .25rem; text-decoration-color: #ddb9bd; }
 .contact-options { gap: 1.4rem; align-items: stretch; }
 .contact-options section { padding: clamp(1.45rem, 3.3vw, 3.3rem); border-radius: var(--radius); background: var(--blush); display: flex; align-items: start; flex-direction: column; }
