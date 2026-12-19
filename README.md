@@ -4,11 +4,15 @@ Php mysql Js css html MVC API
 
 Application PHP pour le site public et la gestion privée de Jeni Rose Couture.
 
+## Sécurité et production
+
+Consulter le [guide de sécurité, sauvegarde et restauration](docs/securite-production.md) et les modèles du dossier `deploy/`. Le contrôle `php tests/security.php` travaille uniquement sur des sessions temporaires. Les liens privés de téléchargement nécessitent la session qui a affiché la fiche.
+
 ## Démarrage local
 
 Le poste de développement utilise Ubuntu 26.04, Apache et PHP 8.5. La cible de compatibilité est PHP 8.3.
 
-Exécuter `composer install` depuis la racine du projet, puis ouvrir http://jeni-rose-couture.local/. Le VirtualHost Apache doit pointer vers le dossier `public/`. Cette étape affiche une page d’accueil minimale sans utiliser la base de données.
+Exécuter `composer install` depuis la racine du projet, puis ouvrir http://jeni-rose-couture.local/. Le VirtualHost Apache doit pointer vers le dossier `public/`. Créer le fichier local `.env` à partir de `.env.example` uniquement s’il est absent, puis configurer MySQL. Seul le mode explicite `APP_ENV=local` accepte HTTP.
 
 Pour un contrôle sans Apache, exécuter depuis la racine du projet :
 

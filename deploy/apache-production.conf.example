@@ -1,0 +1,45 @@
+# Exemple Apache 2.4 avec terminaison TLS directe. Remplacer domaine, chemins et certificats.
+# Activer ssl, headers, alias et dir. Configurer le gestionnaire PHP du serveur.
+<VirtualHost *:80>
+    ServerName couture.example
+    Redirect permanent / https://couture.example/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName couture.example
+    DocumentRoot "/srv/jeni/public"
+    SSLEngine on
+    SSLCertificateFile "/etc/ssl/jeni/fullchain.pem"
+    SSLCertificateKeyFile "/etc/ssl/jeni/privkey.pem"
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SetEnv APP_ENV production
+
+    <Directory "/srv/jeni">
+        Require all denied
+    </Directory>
+    <Directory "/srv/jeni/public">
+        AllowOverride None
+        Options None
+        Require all granted
+        DirectoryIndex index.php
+        AcceptPathInfo On
+        LimitRequestBody 8388608
+        <FilesMatch "^\.">
+            Require all denied
+        </FilesMatch>
+    </Directory>
+
+    # Les paramètres de requête peuvent contenir des identifiants de dossier.
+    CustomLog "${APACHE_LOG_DIR}/jeni-access.log" "%a %t %m %U %>s %B"
+    ErrorLog "${APACHE_LOG_DIR}/jeni-error.log"
+    LogLevel warn
+    # Retirer les doublons fournis par mod_php avant la pose sur toutes les réponses.
+    Header onsuccess unset X-Content-Type-Options
+    Header onsuccess unset X-Frame-Options
+    Header onsuccess unset Referrer-Policy
+    Header onsuccess unset Strict-Transport-Security
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Strict-Transport-Security "max-age=31536000"
+</VirtualHost>

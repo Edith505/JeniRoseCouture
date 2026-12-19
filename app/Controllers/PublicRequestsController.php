@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Auth\AttemptLimiter;
 use App\Catalog\Catalogue;
 use App\Database\Connection;
+use App\Http\WebSecurity;
 use App\Requests\ClientRequests;
 use App\Requests\FieldError;
 use App\Requests\RequestInput;
@@ -22,22 +23,11 @@ final class PublicRequestsController
             header('Allow: GET, HEAD, POST');
             return;
         }
+        header('Cache-Control: private, no-store');
         if ($method === 'HEAD') {
             return;
         }
-
-        header('Cache-Control: no-store');
-        header('Referrer-Policy: no-referrer');
-        if (!session_start([
-            'name' => 'jeni_requests',
-            'use_strict_mode' => 1,
-            'use_only_cookies' => 1,
-            'cookie_httponly' => true,
-            'cookie_secure' => !empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off',
-            'cookie_samesite' => 'Lax',
-        ])) {
-            throw new RuntimeException('Session de formulaire indisponible.');
-        }
+        WebSecurity::startSession('jeni_requests');
 
         if (isset($_SESSION['booking_review']) && $_SESSION['booking_review']['expires'] < time()) {
             unset($_SESSION['booking_review']);

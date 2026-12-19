@@ -96,3 +96,9 @@
 
 - Politique de confidentialité, mentions légales, informations sur les cookies et projet de CGV. Sommaires, navigation croisée et encadrés de validation.
 - Notices à la collecte sur les demandes et la connexion. Cartographie des traitements et points à confirmer avant publication.
+
+## Refonte · phase 6
+
+- Sessions distinctes, HTTPS obligatoire hors du mode local, protections HTTP et CSP des graphiques. Accès aux PDF et photos lié à la session et au document.
+- Filtrage de l’historique client par permission, lecture des seules coordonnées utiles à la facturation, contrôle des fichiers et des identifiants, protection contre les doubles créations de commandes.
+- PHPMailer 7.5.0 et phpdotenv 5.8.1. Ajout du test de sécurité, des exemples de configuration de production et d’une sauvegarde MySQL chiffrée.

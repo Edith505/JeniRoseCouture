@@ -53,6 +53,21 @@ final class AdminSalesController
                 $values['client_id'] = RequestInput::id($_GET['client'] ?? null);
             }
         }
+        // Chaque onglet de création garde sa clé, y compris pendant les ajouts de lignes.
+        if (!$clientPage && $create) {
+            if ($method === 'GET') {
+                $orderKey = bin2hex(random_bytes(32));
+                $_SESSION['new_orders'][$orderKey] = true;
+                $_SESSION['new_orders'] = array_slice($_SESSION['new_orders'], -20, null, true);
+            } else {
+                $orderKey = $_POST['order_key'] ?? null;
+                if (!is_string($orderKey) || !isset($_SESSION['new_orders'][$orderKey])) {
+                    http_response_code(409);
+                    echo 'Formulaire expiré ou déjà utilisé. Vérifiez la liste des commandes.';
+                    return;
+                }
+            }
+        }
         if ($method === 'POST') {
             try {
                 if (!$clientPage && $intent === 'convert') {
@@ -105,7 +120,11 @@ final class AdminSalesController
                 } elseif ($intent === 'add-line' && count($lines) < 25) {
                     $lines[] = [];
                 } elseif ($intent === 'save') {
-                    self::redirect($base, $this->sales->saveOrder($id, OrderInput::data($_POST), $actor));
+                    $savedId = $this->sales->saveOrder($id, OrderInput::data($_POST), $actor);
+                    if ($create) {
+                        unset($_SESSION['new_orders'][$orderKey]);
+                    }
+                    self::redirect($base, $savedId);
                     return;
                 }
             } catch (DomainException | PDOException $exception) {
@@ -125,7 +144,7 @@ final class AdminSalesController
         $rows = $editing ? [] : ($clientPage ? $this->sales->clients($search, $filter) : $this->sales->orders($search, $filter));
         if ($editing) {
             if ($clientPage) {
-                $activity = $id === null ? [] : $this->sales->clientActivity($id);
+                $activity = $id === null ? [] : $this->sales->clientActivity($id, $requestNavigation);
             } else {
                 $options = $this->sales->orderOptions($record !== null ? (int) $record['client_id'] : null);
                 $history = $id === null ? [] : $this->sales->history($id);

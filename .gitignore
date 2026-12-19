@@ -4,3 +4,11 @@
 /.vscode/
 /vendor/
 /storage/local/
+/backups/
+/storage/backups/
+*.sql.gz
+*.sql.gpg
+*.sql.gz.gpg
+*.pem
+*.key
+*.log

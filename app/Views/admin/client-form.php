@@ -43,6 +43,7 @@ use App\Sales\Sales;
             'appointments' => ['Rendez-vous', ClientRequests::APPOINTMENT_STATES],
             'quotes' => ['Devis', ClientRequests::QUOTE_STATES],
         ] as $kind => [$label, $labels]): ?>
+            <?php if (!isset($activity[$kind])) { continue; } ?>
             <h3><?= $label ?></h3>
             <?php if ($activity[$kind] === []): ?><p>Aucun élément.</p><?php endif; ?>
             <ul class="catalogue-category-list sales-list" role="list">

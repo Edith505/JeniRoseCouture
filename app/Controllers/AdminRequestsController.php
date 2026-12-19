@@ -34,7 +34,11 @@ final class AdminRequestsController
                 header('Allow: GET, HEAD');
                 return;
             }
-            $image = $id === null ? null : $this->requests->photo($id);
+            if ($id === null || !AdminSession::acceptsDocument('photo', $id, $_GET['access'] ?? null)) {
+                $this->missing($method);
+                return;
+            }
+            $image = $this->requests->photo($id);
             if ($image === null) {
                 $this->missing($method);
                 return;

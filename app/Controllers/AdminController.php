@@ -30,7 +30,6 @@ final class AdminController
         header('Cache-Control: no-store');
         $this->scriptNonce = base64_encode(random_bytes(18));
         $scripts = match ($route) {
-            'admin', 'admin-finances' => "; script-src 'self'",
             'admin-login', 'admin-logout' => '',
             default => "; script-src 'nonce-{$this->scriptNonce}'",
         };
@@ -90,6 +89,7 @@ final class AdminController
 
         $access = new AdminAccess(Connection::open());
         if (!$access->recordAttempt($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
+            header('Retry-After: 900');
             http_response_code(429);
             $this->loginForm('Trop de tentatives. Réessayez dans quelques minutes.');
             return;
@@ -181,7 +181,7 @@ final class AdminController
             $route === 'admin-finances' => 'finance.manage',
             $route === 'admin-notifications' => 'notifications.manage',
             $route === 'admin-clients' || $route === 'admin-commandes' => 'sales.manage',
-            default => 'catalog.manage',
+            in_array($route, ['admin-catalogue', 'admin-categorie', 'admin-prestation'], true) => 'catalog.manage',
         };
         if (!$access->can($userId, 'admin.access') || !$access->can($userId, $permission)) {
             http_response_code(403);
@@ -200,7 +200,7 @@ final class AdminController
             'finance.manage' => (new AdminFinanceController(new Ledger($database), new Billing($database), new Sales($database)))
                 ->dispatch($method, $userId, $navigation),
             'sales.manage' => (new AdminSalesController(new Sales($database)))->dispatch($route, $method, $userId, $navigation),
-            default => (new AdminCatalogueController(new Catalogue($database)))->dispatch($route, $method, $navigation),
+            'catalog.manage' => (new AdminCatalogueController(new Catalogue($database)))->dispatch($route, $method, $navigation),
         };
     }
 

@@ -114,7 +114,7 @@ $dateLabel = static fn (?string $value): string => $value === null ? '' : Reques
         <?php if ($photos !== []): ?>
             <ul class="request-photos" role="list">
                 <?php foreach ($photos as $key => $photo): ?>
-                    <li><a href="/index.php?route=admin-demandes&amp;view=photo&amp;id=<?= (int) $photo ?>">Ouvrir la photo <?= $key + 1 ?></a></li>
+                    <li><a href="/index.php?route=admin-demandes&amp;view=photo&amp;id=<?= (int) $photo ?>&amp;access=<?= \App\Auth\AdminSession::documentToken('photo', (int) $photo) ?>">Ouvrir la photo <?= $key + 1 ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>

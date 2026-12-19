@@ -64,8 +64,8 @@ $amount = static fn (string $value): string => $e(InvoiceAmounts::label($value))
                     </table>
                 </div>
             </details>
-            <script defer src="/assets/js/chart.umd.min.js"></script>
-            <script defer src="/assets/js/finance-chart.js"></script>
+            <script defer nonce="<?= $adminEscape($navigation['nonce']) ?>" src="/assets/js/chart.umd.min.js"></script>
+            <script defer nonce="<?= $adminEscape($navigation['nonce']) ?>" src="/assets/js/finance-chart.js"></script>
         <?php endif; ?>
         <?php if ($report['categories'] !== []): ?>
             <h3>Dépenses par catégorie</h3>
@@ -89,7 +89,7 @@ $amount = static fn (string $value): string => $e(InvoiceAmounts::label($value))
         <?php if ($credit): ?><p>Facture d’origine : <?= $e($doc['reference']) ?></p><?php endif; ?>
         <?php if ($invoice['credited_by']): ?><p>Avoir émis : <?= $e($invoice['credited_by']) ?></p><?php endif; ?>
         <div class="sales-inline">
-            <a class="action action-primary" href="<?= $e($base . '&id=' . $invoice['id'] . '&format=pdf') ?>">Télécharger le PDF</a>
+            <a class="action action-primary" href="<?= $e($base . '&id=' . $invoice['id'] . '&format=pdf&access=' . \App\Auth\AdminSession::documentToken('invoice', (int) $invoice['id'])) ?>">Télécharger le PDF</a>
             <a class="text-link" href="/index.php?route=admin-finances&amp;view=payments&amp;order=<?= (int) $invoice['order_id'] ?>">Paiements de la commande</a>
         </div>
     </section>

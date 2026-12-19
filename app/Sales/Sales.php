@@ -41,6 +41,12 @@ final class Sales
             LEFT JOIN client_addresses a ON a.client_id = c.id WHERE c.id = ?', [$id])->fetch() ?: null;
     }
 
+    public function billingContact(int $id): ?array
+    {
+        return $this->query('SELECT c.name, a.address_line, a.postal_code, a.city FROM clients c
+            LEFT JOIN client_addresses a ON a.client_id = c.id WHERE c.id = ?', [$id])->fetch() ?: null;
+    }
+
     public function saveClient(?int $id, array $values, array $address): int
     {
         return $this->transaction(function () use ($id, $values, $address): int {
@@ -62,14 +68,20 @@ final class Sales
         $this->query('UPDATE clients SET archived_at = ' . ($archived ? 'UTC_TIMESTAMP()' : 'NULL') . ' WHERE id = ?', [$id]);
     }
 
-    public function clientActivity(int $id): array
+    public function clientActivity(int $id, bool $includeRequests): array
     {
-        return [
+        $activity = [
+            'orders' => $this->query('SELECT id, status, total_amount, created_at FROM orders WHERE client_id = ? ORDER BY id DESC LIMIT 20', [$id])->fetchAll(),
+        ];
+        if (!$includeRequests) {
+            return $activity;
+        }
+
+        return $activity + [
             'appointments' => $this->query('SELECT a.id, a.status, a.created_at, s.name FROM appointments a JOIN services s ON s.id = a.service_id
                 WHERE a.client_id = ? ORDER BY a.id DESC LIMIT 20', [$id])->fetchAll(),
             'quotes' => $this->query('SELECT q.id, q.status, q.created_at, s.name FROM quotes q JOIN services s ON s.id = q.service_id
                 WHERE q.client_id = ? ORDER BY q.id DESC LIMIT 20', [$id])->fetchAll(),
-            'orders' => $this->query('SELECT id, status, total_amount, created_at FROM orders WHERE client_id = ? ORDER BY id DESC LIMIT 20', [$id])->fetchAll(),
         ];
     }
 

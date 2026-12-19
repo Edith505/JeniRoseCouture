@@ -1,0 +1,18 @@
+; Appliquer au SAPI Web. Ne pas charger Xdebug sur le serveur public.
+expose_php = Off
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+error_reporting = E_ALL
+zend.exception_ignore_args = On
+session.use_strict_mode = On
+session.use_only_cookies = On
+session.cookie_secure = On
+session.cookie_httponly = On
+session.cookie_samesite = Lax
+session.cookie_lifetime = 0
+session.gc_maxlifetime = 1800
+upload_max_filesize = 2M
+post_max_size = 8M
+; Garder plus de trois entrées pour détecter et refuser un lot excessif.
+max_file_uploads = 10

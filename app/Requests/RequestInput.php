@@ -30,6 +30,10 @@ final class RequestInput
 
     public static function id(mixed $value): ?int
     {
+        if (!is_int($value) && (!is_string($value) || !preg_match('/^[1-9][0-9]*$/D', $value))) {
+            return null;
+        }
+
         return filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
     }
 

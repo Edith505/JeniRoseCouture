@@ -10,12 +10,13 @@ final class WebpUpload
 {
     public static function fromRequest(?array $file): ?string
     {
-        if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        if ($file === null || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
             return null;
         }
 
-        if ($file['error'] !== UPLOAD_ERR_OK || !is_string($file['tmp_name'])
-            || !is_uploaded_file($file['tmp_name']) || (int) $file['size'] > 2 * 1024 * 1024
+        if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_string($file['tmp_name'] ?? null)
+            || !is_uploaded_file($file['tmp_name']) || !is_int($file['size'] ?? null)
+            || $file['size'] < 1 || $file['size'] > 2 * 1024 * 1024 || filesize($file['tmp_name']) !== $file['size']
         ) {
             throw new DomainException('Sélectionnez une image de 2 Mio maximum.');
         }
@@ -30,7 +31,7 @@ final class WebpUpload
 
         $contents = file_get_contents($file['tmp_name']);
         $source = $contents === false ? false : @imagecreatefromstring($contents);
-        if ($source === false) {
+        if ($source === false || imagesx($source) !== $info[0] || imagesy($source) !== $info[1]) {
             throw new DomainException('Cette photographie ne peut pas être lue.');
         }
 

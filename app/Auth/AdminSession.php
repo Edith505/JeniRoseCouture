@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Auth;
 
+use App\Http\WebSecurity;
 use RuntimeException;
 
 final class AdminSession
@@ -13,22 +14,11 @@ final class AdminSession
 
     public static function start(): void
     {
-        $secure = isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off';
-
-        if (!session_start([
-            'name' => 'jeni_admin',
-            'use_strict_mode' => 1,
-            'use_only_cookies' => 1,
-            'cookie_httponly' => true,
-            'cookie_secure' => $secure,
-            'cookie_samesite' => 'Lax',
-        ])) {
-            throw new RuntimeException('Impossible de démarrer la session.');
-        }
+        WebSecurity::startSession('jeni_admin');
 
         if (isset($_SESSION['user_id']) && (
-            time() - $_SESSION['last_seen'] >= self::IDLE_SECONDS
-            || time() - $_SESSION['signed_in_at'] >= self::LIFETIME_SECONDS
+            time() - ($_SESSION['last_seen'] ?? 0) >= self::IDLE_SECONDS
+            || time() - ($_SESSION['signed_in_at'] ?? 0) >= self::LIFETIME_SECONDS
         )) {
             self::clear();
         }
@@ -43,6 +33,20 @@ final class AdminSession
     {
         return is_string($token) && isset($_SESSION['csrf'])
             && hash_equals($_SESSION['csrf'], $token);
+    }
+
+    // Une URL copiée ne donne aucun accès dans une autre session.
+    public static function documentToken(string $type, int $id): string
+    {
+        $secret = $_SESSION['document_secret'] ??= random_bytes(32);
+
+        return hash_hmac('sha256', $type . ':' . $id, $secret);
+    }
+
+    public static function acceptsDocument(string $type, int $id, mixed $token): bool
+    {
+        return self::userId() !== null && is_string($token)
+            && hash_equals(self::documentToken($type, $id), $token);
     }
 
     public static function signIn(int $userId): void
@@ -65,7 +69,7 @@ final class AdminSession
 
     public static function clear(): void
     {
-        $_SESSION = [];
+        $_SESSION = ['scope' => 'jeni_admin'];
         if (!session_regenerate_id(true)) {
             throw new RuntimeException('Impossible de renouveler la session.');
         }

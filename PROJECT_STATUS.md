@@ -122,3 +122,10 @@
 - Quatre projets de documents reliés au pied de page. Voir la cartographie et les validations dans [confidentialité et vente](docs/confidentialite-et-vente.md). Aucun déploiement, changement de base ou envoi de notification.
 - PHP 8.5.4, syntaxe des 93 fichiers vérifiée. Contrôle de 51 liens locaux et ancres. Apache local et Chrome, neuf pages à 320, 390, 768, 1024 et 1440 px. Contrôle des sommaires, liens de pied de page, notices et largeur. GET et HEAD acceptés sur les quatre documents, POST refusé avec 405. Deux cookies de session observés selon le parcours. Aucun cookie émis à la consultation des documents.
 - Restent à valider les données professionnelles, les prestataires, les durées, les conditions de vente, les droits sur les images et les paramètres de production. La phase 6 attend la validation de la phase 5.
+
+## Refonte · phase 6 · sécurité
+
+- Phase 5 validée et publiée sur master au commit 6d95594. Arbre identique au commit local 651604d.
+- Phase 6 locale en attente de validation. [Contrôles, résultats et procédure de reprise](docs/securite-production.md). Aucun déploiement ni opération sur les données réelles.
+- PHP 8.5.4, MySQL 8.4 et Apache local en HTTPS de test. Exercices des permissions, sessions, formulaires, documents, commandes, réservations concurrentes, SMTP local et restauration chiffrée. Après mise à jour des deux dépendances concernées, aucun avis dans le nouvel audit Composer du verrou.
+- À vérifier sur la cible PHP 8.3 et l’hébergement définitif. Actualiser l’outil Composer du poste par le canal de maintenance Ubuntu, renouveler les secrets déjà partagés, définir la gestion des clés et la planification des sauvegardes. Phase 7 après validation.

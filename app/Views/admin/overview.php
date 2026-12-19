@@ -93,8 +93,8 @@ $escape = $adminEscape;
             <?php endif; ?>
         </section>
     </div>
-    <script defer src="/assets/js/chart.umd.min.js"></script>
-    <script defer src="/assets/js/dashboard.js"></script>
+    <script defer nonce="<?= $adminEscape($navigation['nonce']) ?>" src="/assets/js/chart.umd.min.js"></script>
+    <script defer nonce="<?= $adminEscape($navigation['nonce']) ?>" src="/assets/js/dashboard.js"></script>
 
     <section class="dashboard-panel agenda-panel">
         <div class="panel-heading">

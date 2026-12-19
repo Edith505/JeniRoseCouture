@@ -52,9 +52,17 @@ final class AdminFinanceController
         $id = RequestInput::id($_GET['id'] ?? null);
         $orderId = RequestInput::id($_GET['order'] ?? null);
         $base = self::BASE . '&view=' . $view . ($orderId === null ? '' : '&order=' . $orderId);
+        if ($view === 'invoices' && ($_GET['format'] ?? '') === 'pdf'
+            && ($method === 'POST' || $id === null || !AdminSession::acceptsDocument('invoice', $id, $_GET['access'] ?? null))
+        ) {
+            http_response_code(404);
+            return;
+        }
         $invoice = $view === 'invoices' && $id !== null ? $this->billing->document($id) : null;
         $order = $orderId === null ? null : $this->ledger->order($orderId);
-        if ((isset($_GET['id']) && $invoice === null) || (isset($_GET['order']) && $order === null)) {
+        if ((isset($_GET['id']) && $invoice === null) || (isset($_GET['order']) && $order === null)
+            || ($invoice !== null && $orderId !== null && (int) $invoice['order_id'] !== $orderId)
+        ) {
             http_response_code(404);
             return;
         }
@@ -151,7 +159,7 @@ final class AdminFinanceController
         $financeActivity = $view === 'reports' ? $this->ledger->activity($period) : [];
         $activeInvoice = $order !== null && $view === 'invoices' ? $this->billing->activeInvoice((int) $order['id']) : null;
         $buyer = $order !== null && $view === 'invoices'
-            ? $this->sales->client((int) $order['client_id']) : null;
+            ? $this->sales->billingContact((int) $order['client_id']) : null;
         $title = self::VIEWS[$view] . ' | Jeni Rose Couture';
         $views = self::VIEWS;
         $saved = ($_GET['saved'] ?? '') === '1';

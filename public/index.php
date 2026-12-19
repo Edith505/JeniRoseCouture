@@ -6,14 +6,34 @@ use App\Controllers\AdminController;
 use App\Controllers\HomeController;
 use App\Controllers\PublicPagesController;
 use App\Controllers\PublicRequestsController;
-use Dotenv\Exception\ExceptionInterface;
+use App\Http\WebSecurity;
+use Dotenv\Dotenv;
 
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 header('Content-Type: text/html; charset=UTF-8');
+WebSecurity::headers();
+try {
+    Dotenv::createImmutable(dirname(__DIR__))->safeLoad();
+} catch (Throwable $error) {
+    publicUnavailable($method, $error);
+    return;
+}
+
+// Seul le développement explicitement local peut fonctionner en HTTP.
+if (!WebSecurity::https() && ($_ENV['APP_ENV'] ?? $_SERVER['APP_ENV'] ?? '') !== 'local') {
+    header('Cache-Control: no-store');
+    http_response_code(403);
+    if ($method !== 'HEAD') {
+        echo 'Connexion HTTPS requise.';
+    }
+    return;
+}
 
 if (is_string($path) && str_starts_with($path, '/index.php/')) {
     $path = substr($path, strlen('/index.php'));
@@ -28,7 +48,7 @@ if ($path !== '/' && $path !== '/index.php') {
         if (is_string($path) && (new PublicPagesController())->dispatch($path, $method)) {
             return;
         }
-    } catch (RuntimeException | ExceptionInterface $error) {
+    } catch (Throwable $error) {
         publicUnavailable($method, $error);
         return;
     }
@@ -58,7 +78,7 @@ if ($method !== 'GET' && $method !== 'HEAD') {
 if ($method === 'GET') {
     try {
         (new HomeController())->index();
-    } catch (RuntimeException | ExceptionInterface $error) {
+    } catch (Throwable $error) {
         publicUnavailable($method, $error);
     }
 }

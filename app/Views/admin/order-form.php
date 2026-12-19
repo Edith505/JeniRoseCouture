@@ -22,6 +22,9 @@ use App\Sales\Sales;
 <?php else: ?>
     <form class="catalogue-form admin-card sales-order-form" method="post" action="<?= $escape($formBase) ?>">
         <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
+        <?php if ($create): ?>
+            <input type="hidden" name="order_key" value="<?= $escape($orderKey) ?>">
+        <?php endif; ?>
         <?php if (!empty($record['source_quote_id'])): ?>
             <p>Client : <strong><?= $escape($record['client_name']) ?></strong></p>
             <input type="hidden" name="client_id" value="<?= (int) $record['client_id'] ?>">
