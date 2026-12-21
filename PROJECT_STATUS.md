@@ -160,3 +160,8 @@
 ## Menus sans trait latéral · 21 décembre 2026
 
 - Vérification Chrome sur les 14 rubriques administratives et les 4 pages légales à 390 et 1 440 px. Fond rose et texte corail conservés, sans bordure ni ombre latérale. Recette isolée réussie.
+
+## Profil personnel · 21 décembre 2026
+
+- Page locale accessible depuis le menu du compte. Aucun droit supplémentaire ni modification du profil de facturation. La migration 009 est nécessaire pour les photos.
+- Recette sur base MySQL isolée avec PHP 8.3 et 8.5. Vérification de la séparation des comptes, des entrées invalides, des doublons d’e-mail, de la photo privée, des anciens identifiants et de la révocation des autres sessions. Chrome à 320, 390, 768, 1 024 et 1 440 px. Contrôles automatisés axe à 390 et 1 440 px.

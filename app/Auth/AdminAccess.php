@@ -14,10 +14,10 @@ final class AdminAccess
     {
     }
 
-    public function authenticate(string $email, string $password): ?int
+    public function authenticate(string $email, string $password): ?array
     {
         $query = $this->database->prepare(
-            'SELECT id, password_hash FROM users WHERE email = ? AND disabled_at IS NULL'
+            'SELECT id, email, password_hash FROM users WHERE email = ? AND disabled_at IS NULL'
         );
         $query->execute([$email]);
         $user = $query->fetch();
@@ -27,7 +27,20 @@ final class AdminAccess
             return null;
         }
 
-        return (int) $user['id'];
+        return ['id' => (int) $user['id'], 'stamp' => self::stamp($user)];
+    }
+
+    public static function stamp(array $user): string
+    {
+        return hash('sha256', $user['email'] . "\0" . $user['password_hash']);
+    }
+
+    public function sessionValid(int $userId): bool
+    {
+        $query = $this->database->prepare('SELECT email, password_hash FROM users WHERE id = ? AND disabled_at IS NULL');
+        $query->execute([$userId]);
+        $user = $query->fetch();
+        return $user && AdminSession::matchesStamp(self::stamp($user));
     }
 
     public function can(int $userId, string $permission): bool

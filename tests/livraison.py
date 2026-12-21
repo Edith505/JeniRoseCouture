@@ -332,6 +332,59 @@ Require all denied
         login()
         denied()
         print("Connexion, modules, exports, déconnexion et restrictions OK")
+        # Les opérations du profil ciblent uniquement le compte de la session.
+        profile = admin + "-profil"
+        avatar = admin + "-avatar"
+        other = requests.Session()
+        other.trust_env = False
+        other.verify = s.verify
+        assert other.get(url + avatar, allow_redirects=False, timeout=5).status_code == 303
+        login_url = url + admin + "-login"
+        def sign_in(email, secret):
+            token = csrf(other.get(login_url, timeout=5))
+            return other.post(login_url, data=dict(csrf=token, email=email, password=secret),
+                              timeout=8, allow_redirects=False).status_code
+
+        assert sign_in("test@example.invalid", password) == 303
+        def change(action, expected=303, files=None, **fields):
+            response = s.post(url + profile, files=files, timeout=8, allow_redirects=False,
+                              data=dict(csrf=csrf(get(profile)), action=action, **fields))
+            assert response.status_code == expected, (action, response.status_code)
+
+        assert s.post(url + profile, data={"action":"name"}, timeout=5).status_code == 403
+        query("INSERT INTO users(role_id,email,display_name,password_hash) "
+              "SELECT role_id,'autre@example.invalid','Autre',password_hash FROM users WHERE id=1")
+        change("email", 422, email="autre@example.invalid", current_password=password)
+        change("name", 422, display_name="   ")
+        change("name", display_name="Atelier & Test", user_id=2)
+        assert "Atelier &amp; Test" in get(admin).text
+        assert query("SELECT display_name FROM users WHERE id=2") == "Autre"
+        change("avatar", 422, files={"avatar": ("x.png", b"invalide", "image/png")})
+        sample = (site / "public/assets/images/atelier-hero-480.webp").read_bytes()
+        change("avatar", files={"avatar": ("photo.webp", sample, "image/webp")})
+        image = get(avatar)
+        assert image.content.startswith(b"RIFF") and image.content != sample
+        assert "no-store" in image.headers["Cache-Control"]
+        assert sign_in("autre@example.invalid", password) == 303
+        assert other.get(url + avatar + "&id=1", timeout=5).status_code == 404
+        assert sign_in("test@example.invalid", password) == 303
+        change("remove")
+        assert s.get(url + avatar, timeout=5).status_code == 404
+        new_email = "compte@example.invalid"
+        change("email", 422, email=new_email, current_password="incorrect")
+        change("email", email=new_email, current_password=password)
+        assert other.get(url + admin, timeout=5, allow_redirects=False).status_code == 303
+        assert sign_in(new_email, password) == 303
+        updated = secrets.token_hex(18)
+        change("password", 422, current_password=password, new_password=updated, confirmation="erreur")
+        change("password", 422, current_password=password, new_password="court", confirmation="court")
+        change("password", current_password=password, new_password=updated, confirmation=updated)
+        assert new_email in get(profile).text
+        assert other.get(url + admin, timeout=5, allow_redirects=False).status_code == 303
+        assert sign_in(new_email, password) == 401
+        assert sign_in(new_email, updated) == 303
+        denied()
+        print("Profil, photo privée, changement des identifiants et révocation des sessions OK")
         assert "désactivé" in sp.check_output(
             php + [site / "bin/send-notifications.php", "1"], text=True
         )

@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\About\AboutContent;
 use App\Auth\AdminAccess;
+use App\Auth\AccountProfile;
 use App\Auth\AdminSession;
 use App\Catalog\Catalogue;
 use App\Dashboard\Overview;
@@ -37,9 +38,9 @@ final class AdminController
         header('Referrer-Policy: no-referrer');
 
         $allowed = match ($route) {
-            'admin-login' => ['GET', 'HEAD', 'POST'],
+            'admin-login', 'admin-profil' => ['GET', 'HEAD', 'POST'],
             'admin-logout' => ['POST'],
-            'admin', 'admin-catalogue', 'admin-a-propos-apercu', 'admin-a-propos-image' => ['GET', 'HEAD'],
+            'admin', 'admin-avatar', 'admin-catalogue', 'admin-a-propos-apercu', 'admin-a-propos-image' => ['GET', 'HEAD'],
             'admin-prestation', 'admin-categorie', 'admin-a-propos', 'admin-a-propos-entree', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications' => ['GET', 'HEAD', 'POST'],
         };
 
@@ -58,10 +59,18 @@ final class AdminController
                 return;
             }
 
+            $id = AdminSession::userId();
+            if ($id !== null && !in_array($route, ['admin-login', 'admin-logout'], true)
+                && !(new AdminAccess(Connection::open()))->sessionValid($id)) {
+                AdminSession::clear();
+                self::redirect(self::LOGIN);
+                return;
+            }
+
             match ($route) {
                 'admin-login' => $this->login($method),
                 'admin-logout' => $this->logout(),
-                'admin' => $this->home($method),
+                'admin', 'admin-profil', 'admin-avatar' => $this->home($route, $method),
                 'admin-catalogue', 'admin-prestation', 'admin-categorie',
                 'admin-a-propos', 'admin-a-propos-entree', 'admin-a-propos-apercu', 'admin-a-propos-image',
                 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications'
@@ -97,27 +106,28 @@ final class AdminController
 
         $email = $_POST['email'] ?? null;
         $password = $_POST['password'] ?? null;
-        $userId = null;
+        $identity = null;
 
         if (is_string($email) && is_string($password)
             && strlen($email) <= 254 && strlen($password) <= 72
             && !str_contains($password, "\0") && filter_var(trim($email), FILTER_VALIDATE_EMAIL)
         ) {
-            $userId = $access->authenticate(trim($email), $password);
+            $identity = $access->authenticate(trim($email), $password);
         }
 
-        if ($userId === null) {
+        if ($identity === null) {
             http_response_code(401);
             $this->loginForm('Identifiants incorrects.');
             return;
         }
 
-        AdminSession::signIn($userId);
+        $userId = $identity['id'];
+        AdminSession::signIn($userId, $identity['stamp']);
         error_log("Connexion administration : utilisateur {$userId}");
         self::redirect(self::HOME);
     }
 
-    private function home(string $method): void
+    private function home(string $route, string $method): void
     {
         $userId = AdminSession::userId();
         if ($userId === null) {
@@ -134,6 +144,15 @@ final class AdminController
         }
 
         AdminSession::touch();
+        if ($route === 'admin-avatar') {
+            (new AccountProfile($database, $userId))->sendAvatar($method);
+            return;
+        }
+        if ($route === 'admin-profil') {
+            (new AccountController(new AccountProfile($database, $userId)))
+                ->dispatch($method, $this->navigation($database, $access, $userId));
+            return;
+        }
         if ($method === 'GET') {
             $csrf = AdminSession::token();
             $navigation = $this->navigation($database, $access, $userId);
@@ -216,6 +235,7 @@ final class AdminController
             $access->can($userId, 'finance.manage'),
             $access->can($userId, 'notifications.manage'),
             'name' => (string) $profile->fetchColumn(),
+            'hasAvatar' => (new AccountProfile($database, $userId))->hasAvatar(),
             'nonce' => $this->scriptNonce,
         ];
     }

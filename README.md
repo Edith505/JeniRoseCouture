@@ -203,3 +203,17 @@ php bin/send-notifications.php
 Le traitement peut être appelé régulièrement par le planificateur de l’hébergement. Un échec SMTP est réessayé avec délai. En cas d’interruption après acceptation SMTP et avant l’écriture du statut, le serveur peut recevoir une nouvelle tentative avec le même identifiant de message.
 
 Les rappels sont prévus 24 heures avant les rendez-vous confirmés lorsqu’il reste au moins ce délai. Un changement de créneau ou une annulation invalide les rappels en attente. Une réponse de devis est ajoutée à la file via le bouton dédié. Une fois la version correspondante acceptée par SMTP, le devis passe à **Devis envoyé**. Les factures et avoirs sont joints depuis leur archive privée. [Documentation PHPMailer](https://github.com/PHPMailer/PHPMailer)
+
+## Mon profil
+
+Dans le menu du compte en haut à droite, choisir **Mon profil**. Chaque personne habilitée à entrer dans l’administration peut modifier uniquement son propre nom, son e-mail de connexion, sa photo et son mot de passe. Le profil de facturation et le portrait public restent séparés.
+
+Pour une base existante, appliquer la migration avec le compte de maintenance depuis la racine du dépôt. Exemple sous Ubuntu avec MySQL local :
+
+```bash
+sudo mysql jeni_rose_couture < database/migrations/009_avatars.sql
+```
+
+Sans la table, les initiales restent visibles et la gestion des photos est indisponible. La photo est facultative, privée, réencodée en WebP, limitée à 256 pixels sur son côté le plus long et incluse dans les sauvegardes MySQL. Elle est supprimée avec le compte ou depuis son profil. Les sauvegardes antérieures restent soumises à leur durée de conservation.
+
+Les sessions ouvertes avant cette mise à jour nécessitent une nouvelle connexion. Pour changer d’identifiants, saisir le mot de passe actuel de l’application. Vérifier attentivement la nouvelle adresse, elle prend effet immédiatement sans envoi de confirmation. Les autres sessions seront refusées à leur prochaine requête. Le mot de passe doit respecter la limite de 14 à 72 octets du script de création de compte.

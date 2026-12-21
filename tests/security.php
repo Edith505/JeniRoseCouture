@@ -31,7 +31,7 @@ try {
     checkSecurity($params['secure'] && $params['httponly'] && $params['samesite'] === 'Lax', 'Cookie HTTPS');
     $guest = session_id();
     $csrf = AdminSession::token();
-    AdminSession::signIn(1);
+    AdminSession::signIn(1, 'test');
     checkSecurity(session_id() !== $guest && !AdminSession::acceptsToken($csrf), 'Renouvellement après connexion');
     checkSecurity(AdminSession::acceptsToken(AdminSession::token()) && !AdminSession::acceptsToken([]), 'CSRF');
     $photo = AdminSession::documentToken('photo', 2);
@@ -40,13 +40,13 @@ try {
         && !AdminSession::acceptsDocument('invoice', 2, $photo), 'Lien réservé à un document');
 
     foreach (['last_seen' => 1800, 'signed_in_at' => 28800] as $key => $seconds) {
-        AdminSession::signIn(1);
+        AdminSession::signIn(1, 'test');
         $_SESSION[$key] = time() - $seconds;
         session_write_close();
         AdminSession::start();
         checkSecurity(AdminSession::userId() === null, 'Expiration ' . $key);
     }
-    AdminSession::signIn(1);
+    AdminSession::signIn(1, 'test');
     checkSecurity(!AdminSession::acceptsDocument('photo', 2, $photo), 'Lien de la session précédente');
     session_write_close();
     WebSecurity::startSession('jeni_requests');

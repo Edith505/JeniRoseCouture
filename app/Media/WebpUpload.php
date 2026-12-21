@@ -8,7 +8,7 @@ use DomainException;
 
 final class WebpUpload
 {
-    public static function fromRequest(?array $file): ?string
+    public static function fromRequest(?array $file, int $maxSide = 1200): ?string
     {
         if ($file === null || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
             return null;
@@ -35,7 +35,7 @@ final class WebpUpload
             throw new DomainException('Cette photographie ne peut pas être lue.');
         }
 
-        $scale = min(1, 1200 / max($info[0], $info[1]));
+        $scale = min(1, $maxSide / max($info[0], $info[1]));
         $resized = imagescale($source, max(1, (int) ($info[0] * $scale)), max(1, (int) ($info[1] * $scale)));
         if ($resized === false) {
             throw new DomainException('Cette photographie ne peut pas être redimensionnée.');

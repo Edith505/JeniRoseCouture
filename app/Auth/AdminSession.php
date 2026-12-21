@@ -49,10 +49,16 @@ final class AdminSession
             && hash_equals(self::documentToken($type, $id), $token);
     }
 
-    public static function signIn(int $userId): void
+    public static function matchesStamp(string $stamp): bool
+    {
+        return isset($_SESSION['account_stamp']) && hash_equals($_SESSION['account_stamp'], $stamp);
+    }
+
+    public static function signIn(int $userId, string $stamp): void
     {
         self::clear();
         $_SESSION['user_id'] = $userId;
+        $_SESSION['account_stamp'] = $stamp;
         $_SESSION['signed_in_at'] = time();
         self::touch();
     }

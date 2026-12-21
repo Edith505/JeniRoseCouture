@@ -127,3 +127,8 @@
 ## 21 décembre 2026 · Menus
 
 - Retrait du trait gauche des liens actifs dans les menus administratifs et légaux.
+
+## 21 décembre 2026 · Mon profil
+
+- Ajout du profil personnel dans le menu du compte. Modification du nom, de l’adresse de connexion et du mot de passe, avec confirmation du secret actuel pour les changements d’identifiants et renouvellement de la session.
+- Photo personnelle privée et facultative, avec retour aux initiales après suppression. La migration 009 crée la table des avatars. Les sessions antérieures à cette version demandent une reconnexion.

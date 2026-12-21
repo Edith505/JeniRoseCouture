@@ -55,6 +55,7 @@ $pageTitle = match ($activeAdminPage) {
     default => explode(' | ', $title)[0],
 };
 $subtitle = match ($current) {
+    'account' => 'Vos informations personnelles et votre sécurité',
     'overview' => 'Suivez l’activité de votre atelier',
     'appointments' => 'Demandes, confirmations et suivi des rendez-vous',
     'quotes' => 'Projets, réponses et suivi des devis',
@@ -114,12 +115,17 @@ $initials = static function (string $name): string {
             <?php endif; ?>
             <details class="profile-menu">
                 <summary>
-                    <span class="avatar" aria-hidden="true"><?= $adminEscape($initials($adminName)) ?></span>
+                    <?php if ($navigation['hasAvatar']): ?>
+                        <img class="avatar" src="/index.php?route=admin-avatar" alt="" width="34" height="34">
+                    <?php else: ?>
+                        <span class="avatar" aria-hidden="true"><?= $adminEscape($initials($adminName)) ?></span>
+                    <?php endif; ?>
                     <span class="visually-hidden">Menu de </span>
                     <span class="profile-name"><?= $adminEscape($adminName) ?></span><?= $icon('chevron-down') ?>
                 </summary>
                 <div class="popover">
                     <strong><?= $adminEscape($adminName) ?></strong>
+                    <a href="/index.php?route=admin-profil" <?= $current === 'account' ? 'aria-current="page"' : '' ?>><?= $icon('settings') ?> Mon profil</a>
                     <a href="/"><?= $icon('external-link') ?> Voir le site</a>
                     <button type="submit" form="logout"><?= $icon('log-out') ?> Se déconnecter</button>
                 </div>
