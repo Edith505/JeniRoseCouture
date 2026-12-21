@@ -56,7 +56,7 @@ button:is([value=archive],[value=cancel],[value=close],[value=close-day],[value=
 .admin-sidebar h2{font-size:10.5px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin:19px 13px 7px}
 .admin-sidebar nav a,#logout button{display:flex;align-items:center;width:100%;gap:12px;padding:10px 13px;color:var(--muted);font-size:13px;font-weight:500;border-radius:9px;margin:2px 0}
 .admin-sidebar nav a:hover,#logout button:hover{background:#fff8f7;color:var(--accent)}
-.admin-sidebar nav [aria-current]{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--chart-main);font-weight:600}
+.admin-sidebar nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:600}
 #logout{border-top:1px solid var(--line);padding:10px 0}
 .admin-bar{background:white;border-bottom:1px solid var(--line);padding:10px var(--pad)}
 .page-title{margin-right:auto}

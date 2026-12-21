@@ -156,3 +156,7 @@
 - Administration locale à valider. Logo de la vitrine, cartes blanches, navigation et boutons corail, graphiques et écran de connexion harmonisés. Les droits, les calculs et le schéma restent inchangés.
 - Chrome avec données fictives sous Apache HTTPS et MySQL isolé. Les 14 entrées de navigation et 7 variantes ont été ouvertes à 320, 390, 768, 1 024 et 1 440 px sans débordement horizontal global. Menu mobile, retour du focus, changement de période, graphiques et déconnexion vérifiés.
 - Contrôles axe après correction des libellés du profil et des dates. Aucune violation détectée sur la connexion, le tableau de bord, les clients, le catalogue et les rapports contrôlés. Tests PHP de sécurité et de référencement et recette de livraison réussis. Aucun déploiement.
+
+## Menus sans trait latéral · 21 décembre 2026
+
+- Vérification Chrome sur les 14 rubriques administratives et les 4 pages légales à 390 et 1 440 px. Fond rose et texte corail conservés, sans bordure ni ombre latérale. Recette isolée réussie.

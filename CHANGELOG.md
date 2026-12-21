@@ -123,3 +123,7 @@
 
 - Logo et palette de la vitrine sur la connexion et les écrans de gestion. Les graphiques partagent les couleurs de leurs légendes avec les styles de l’administration.
 - Mise en évidence des demandes à traiter et amélioration des noms accessibles du menu du compte et du sélecteur de dates.
+
+## 21 décembre 2026 · Menus
+
+- Retrait du trait gauche des liens actifs dans les menus administratifs et légaux.
