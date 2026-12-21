@@ -118,3 +118,8 @@
 
 - Vitrine sur fond clair, accents corail, titres sans empattement et cartes de prestations blanches. Conservation du logo, du catalogue et du carrousel.
 - Accueil avec accès direct au devis en ligne, aux prestations, aux tarifs, aux rendez-vous et au contact. Disposition adaptée aux petits écrans.
+
+## 21 décembre 2026 · Administration claire
+
+- Logo et palette de la vitrine sur la connexion et les écrans de gestion. Les graphiques partagent les couleurs de leurs légendes avec les styles de l’administration.
+- Mise en évidence des demandes à traiter et amélioration des noms accessibles du menu du compte et du sélecteur de dates.

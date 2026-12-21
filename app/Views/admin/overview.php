@@ -18,7 +18,8 @@ $escape = $adminEscape;
             <?php endforeach; ?>
         </nav>
         <details class="range-picker">
-            <summary class="action action-outline" aria-label="Choisir des dates personnalisées">
+            <summary class="action action-outline">
+                <span class="visually-hidden">Choisir des dates personnalisées, période actuelle </span>
                 <?= $icon('calendar-days') ?>
                 <?= $period->start->format('d/m/Y') ?><?= $lastDay != $period->start ? ' au ' . $lastDay->format('d/m/Y') : '' ?>
                 <?= $icon('chevron-down') ?>

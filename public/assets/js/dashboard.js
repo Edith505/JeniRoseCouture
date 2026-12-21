@@ -4,9 +4,10 @@ if (typeof Chart === 'function') {
     const activity = document.querySelector('[data-activity]');
     const rows = JSON.parse(activity.dataset.activity);
     const animation = matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {duration: 320};
-    const tooltip = {backgroundColor: '#24283f', cornerRadius: 9, padding: 12, usePointStyle: true};
+    const palette = getComputedStyle(document.documentElement);
+    const tooltip = {backgroundColor: palette.getPropertyValue('--ink').trim(), cornerRadius: 9, padding: 12, usePointStyle: true};
     Chart.defaults.font.family = 'Inter, sans-serif';
-    Chart.defaults.color = '#636d84';
+    Chart.defaults.color = palette.getPropertyValue('--muted').trim();
     activity.parentElement.hidden = false;
 
     new Chart(activity, {
@@ -14,8 +15,8 @@ if (typeof Chart === 'function') {
         data: {
             labels: rows.map(row => row.label),
             datasets: [
-                {label: 'Rendez-vous', data: rows.map(row => row.appointments), backgroundColor: '#6959e8'},
-                {label: 'Devis', data: rows.map(row => row.quotes), backgroundColor: '#f28ab7'},
+                {label: 'Rendez-vous', data: rows.map(row => row.appointments), backgroundColor: palette.getPropertyValue('--chart-main').trim()},
+                {label: 'Devis', data: rows.map(row => row.quotes), backgroundColor: palette.getPropertyValue('--chart-second').trim()},
             ],
         },
         options: {
@@ -24,7 +25,7 @@ if (typeof Chart === 'function') {
             interaction: {mode: 'index', intersect: false},
             scales: {
                 x: {grid: {display: false}, ticks: {maxTicksLimit: 8, maxRotation: 0}},
-                y: {beginAtZero: true, suggestedMax: 4, ticks: {precision: 0, maxTicksLimit: 7}, border: {display: false, dash: [4, 4]}, grid: {color: '#e7eaf2'}},
+                y: {beginAtZero: true, suggestedMax: 4, ticks: {precision: 0, maxTicksLimit: 7}, border: {display: false, dash: [4, 4]}, grid: {color: palette.getPropertyValue('--line').trim()}},
             },
             plugins: {legend: {display: false}, tooltip},
         },

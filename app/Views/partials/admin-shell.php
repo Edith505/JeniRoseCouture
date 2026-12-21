@@ -80,7 +80,7 @@ $initials = static function (string $name): string {
     <aside class="admin-sidebar" id="sidebar" aria-label="Menu de l’atelier">
         <div class="sidebar-top">
             <a class="admin-logo" href="/index.php?route=admin">
-                <span><?= $icon('scissors') ?></span>
+                <?php require __DIR__ . '/atelier-mark.php'; ?>
                 <strong>Jeni Rose<small>Couture</small></strong>
             </a>
             <button class="icon-button close-menu" type="button" aria-label="Fermer le menu" hidden><?= $icon('x') ?></button>
@@ -113,8 +113,9 @@ $initials = static function (string $name): string {
                 <a class="icon-button" href="/index.php?route=admin-notifications" aria-label="Notifications" title="Notifications"><?= $icon('bell') ?></a>
             <?php endif; ?>
             <details class="profile-menu">
-                <summary aria-label="Menu de <?= $adminEscape($adminName) ?>">
-                    <span class="avatar"><?= $adminEscape($initials($adminName)) ?></span>
+                <summary>
+                    <span class="avatar" aria-hidden="true"><?= $adminEscape($initials($adminName)) ?></span>
+                    <span class="visually-hidden">Menu de </span>
                     <span class="profile-name"><?= $adminEscape($adminName) ?></span><?= $icon('chevron-down') ?>
                 </summary>
                 <div class="popover">

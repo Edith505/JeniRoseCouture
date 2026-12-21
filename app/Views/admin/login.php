@@ -7,10 +7,10 @@ require dirname(__DIR__) . '/partials/document-start.php';
     <section class="login-intro" aria-labelledby="espace-titre">
         <?php require dirname(__DIR__) . '/partials/brand.php'; ?>
         <div class="login-intro-copy">
-            <h2 id="espace-titre">Espace<br> administration</h2>
+            <h2 id="espace-titre">Espace <br>administration</h2>
             <p>Accès réservé à l’équipe de Jeni Rose Couture.</p>
         </div>
-        <a class="text-link" href="/">Retour au site</a>
+        <a class="text-link" href="/">← Retour au site</a>
     </section>
     <section class="login-panel" aria-labelledby="connexion-titre">
         <h1 id="connexion-titre">Connexion</h1>

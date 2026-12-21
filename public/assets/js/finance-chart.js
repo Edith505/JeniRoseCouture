@@ -2,12 +2,13 @@
 
 const canvas = document.querySelector('[data-finance-activity]');
 if (canvas && typeof Chart === 'function') {
+    const palette = getComputedStyle(document.documentElement);
     Chart.defaults.font.family = 'Inter, sans-serif';
     const rows = JSON.parse(canvas.dataset.financeActivity);
     const metrics = [
-        ['invoiced_ht', 'Facturé HT', '#6959e8'],
-        ['net_received', 'Encaissement net', '#198a83'],
-        ['expenses', 'Dépenses TTC', '#d95092'],
+        ['invoiced_ht', 'Facturé HT', palette.getPropertyValue('--chart-main').trim()],
+        ['net_received', 'Encaissement net', palette.getPropertyValue('--chart-income').trim()],
+        ['expenses', 'Dépenses TTC', palette.getPropertyValue('--chart-second').trim()],
     ];
     const euros = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'});
     canvas.parentElement.hidden = false;
