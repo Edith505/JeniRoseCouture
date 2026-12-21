@@ -5,26 +5,53 @@ require __DIR__ . '/partials/document-start.php';
 require __DIR__ . '/partials/public-header.php';
 ?>
 <main id="contenu" tabindex="-1">
-    <section class="hero" aria-labelledby="accueil-titre">
-        <div class="site-width hero-inner">
-            <div class="hero-copy">
-                <p class="eyebrow">Marseille &amp; Pertuis</p>
-                <h1 id="accueil-titre">La couture<br><em>à votre mesure.</em></h1>
-                <p class="hero-description">Créations sur mesure, retouches et entretien de vos vêtements, du choix du tissu au dernier point.</p>
-                <?php require __DIR__ . '/partials/project-actions.php'; ?>
+    <section class="showcase" aria-labelledby="accueil-titre">
+        <div class="site-width showcase-grid">
+            <div class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        Marseille &amp; Pertuis
+                    </p>
+                    <h1 id="accueil-titre">La couture<br><em>à votre mesure.</em></h1>
+                    <p class="hero-description">Créations sur mesure, retouches et entretien de vos vêtements.</p>
+                    <a class="action" href="<?= $publicBase ?>/prestations">Découvrir nos prestations <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-scene" aria-label="Illustrations de l’univers de la couture" role="group">
+                    <picture class="hero-visual">
+                        <source media="(max-width: 760px)" srcset="/assets/images/atelier-hero-mobile.webp">
+                        <img src="/assets/images/atelier-hero.webp" width="1120" height="900" fetchpriority="high"
+                            alt="Illustration d’une robe rose drapée à la main sur un mannequin">
+                    </picture>
+                    <div class="scene-controls" hidden>
+                        <button type="button" aria-label="Illustration précédente" data-step="-1">←</button>
+                        <span aria-live="polite" aria-atomic="true"></span>
+                        <button type="button" aria-label="Illustration suivante" data-step="1">→</button>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="hero-scene" aria-label="Illustrations de l’univers de la couture" role="group">
-            <picture class="hero-visual">
-                <source media="(max-width: 760px)" srcset="/assets/images/atelier-hero-mobile.webp">
-                <img src="/assets/images/atelier-hero.webp" width="1120" height="900" fetchpriority="high"
-                    alt="Illustration d’une robe rose drapée à la main sur un mannequin">
-            </picture>
-            <div class="scene-controls" hidden>
-                <button type="button" aria-label="Illustration précédente" data-step="-1">←</button>
-                <span aria-live="polite" aria-atomic="true"></span>
-                <button type="button" aria-label="Illustration suivante" data-step="1">→</button>
-            </div>
+            <a class="quote-feature" href="<?= $publicBase ?>/devis">
+                <span>Un projet en tête ?</span>
+                <strong>Votre devis <br>en ligne</strong>
+                <span class="action">Demander un devis <span aria-hidden="true">↗</span></span>
+                <img src="/assets/images/galerie-matieres-480.webp" width="480" height="320" alt="">
+            </a>
+            <nav class="shortcuts" aria-label="Accès rapides">
+                <a href="<?= $publicBase ?>/tarifs">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9a2 2 0 0 1 0 3l-6 6a2 2 0 0 1-3 0l-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+                    <span>Nos tarifs<small>Consulter les prix</small></span>
+                </a>
+                <a href="<?= $publicBase ?>/reservation">
+                    <?php require __DIR__ . '/partials/calendar.php'; ?>
+                    <span>Rendez-vous<small>Réserver un créneau</small></span>
+                </a>
+                <a href="<?= $publicBase ?>/contact">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 11.5a9.5 9.5 0 0 1-13.7 8.6L2.5 22l1.6-5.3a9.5 9.5 0 1 1 17.4-5.2Z"/><path d="M8 10h8m-8 4h5"/></svg>
+                    <span>Contact<small>Écrire à l’atelier</small></span>
+                </a>
+            </nav>
         </div>
     </section>
 

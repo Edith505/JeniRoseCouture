@@ -143,3 +143,9 @@
 - Phase 7 validée et publiée sur master au commit 18c0ffc. Arbre identique à a74999e.
 - Recette isolée réussie avec Apache, PHP 8.3.6 et 8.5.4, MySQL 8.4.13, 100 fichiers PHP par version. Concurrence, administration, prix, règlements, documents, SMTP local et restauration vérifiés. Chrome testé à cinq largeurs.
 - [Rapport et procédure de déploiement](docs/livraison.md). Aucun déploiement. Restent à confirmer les contenus, les textes légaux, le domaine, les secrets, l’hébergement, les tâches, le SMTP externe et les sauvegardes réelles. Mettre Composer à jour avant livraison.
+
+## Thème clair de la vitrine · 21 décembre 2026
+
+- Accueil en deux volets, liens vers les tarifs, la réservation et le contact, cartes de prestations blanches. Styles limités au site public. Aucun changement de données, de tarif ni de traitement métier.
+- Tests PHP de sécurité et de référencement réussis. Chrome sur Apache local à 320, 390, 768, 1 024 et 1 440 px pour les parcours clients, le menu et la galerie. Contrôles automatiques axe sur 20 pages à 390 et 1 440 px sans violation signalée. Ces contrôles ne remplacent pas un audit manuel.
+- Version locale à valider. L’archive de livraison 73dfec6 reste celle de la phase 8.

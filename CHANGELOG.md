@@ -113,3 +113,8 @@
 
 - Ajout de tests isolés sous Apache et MySQL, avec scénarios PHP concurrents, vérification des droits, des règlements et des PDF, simulation SMTP et restauration chiffrée.
 - Documentation de la compatibilité PHP 8.3 et 8.5, des résultats, des décisions en attente et du retour arrière. Aucune modification du schéma ou des calculs métier.
+
+## 21 décembre 2026 · Thème clair
+
+- Vitrine sur fond clair, accents corail, titres sans empattement et cartes de prestations blanches. Conservation du logo, du catalogue et du carrousel.
+- Accueil avec accès direct au devis en ligne, aux prestations, aux tarifs, aux rendez-vous et au contact. Disposition adaptée aux petits écrans.
