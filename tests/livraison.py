@@ -385,6 +385,63 @@ Require all denied
         assert sign_in(new_email, updated) == 303
         denied()
         print("Profil, photo privée, changement des identifiants et révocation des sessions OK")
+        # Nouvelle série de connexions depuis la même IP dans la base éphémère.
+        query("DELETE FROM login_attempts")
+        team = admin + "-equipe"
+        owner_password = secrets.token_hex(16)
+        owner = "owner@example.invalid"
+        call(*php, site / "bin/create-admin.php", owner, "Responsable",
+             input=owner_password + "\n", text=True)
+        for _ in range(2):
+            call(*php, site / "bin/setup-team.php", owner)
+        boss = requests.Session()
+        boss.trust_env = False
+        boss.verify = s.verify
+        assert boss.post(login_url, data=dict(csrf=csrf(boss.get(login_url, timeout=5)),
+                         email=owner, password=owner_password), allow_redirects=False, timeout=8).status_code == 303
+
+        def manage(action, status=200, **fields):
+            fields.setdefault("current_password", owner_password)
+            response = boss.post(url + team, allow_redirects=False, timeout=8,
+                                 data=dict(action=action, csrf=csrf(boss.get(url + team, timeout=5)), **fields))
+            assert response.status_code == status, (action, response.status_code)
+            return response.text
+
+        assert boss.post(url + team, data={"action":"create"}, timeout=5).status_code == 403
+        email = "membre@example.invalid"
+        account = dict(email=email, name="Membre", role="team_admin")
+        manage("create", 422, current_password="erreur", **account)
+        manage("create", 422, **dict(account, role="super_admin"))
+        manage("disable", 422, member=query("SELECT id FROM users WHERE email='owner@example.invalid'"))
+        pattern = r'<code class="team-secret">([^<]+)'
+        secret = re.search(pattern, manage("create", **account))[1]
+        member = query("SELECT id FROM users WHERE email='membre@example.invalid'")
+        manage("create", 422, **account)
+        assert sign_in(email, secret) == 303
+        home = other.get(url + admin, timeout=5)
+        assert "admin-equipe" not in home.text
+        for method in ("GET", "HEAD", "POST"):
+            assert other.request(method, url + team, timeout=5, allow_redirects=False,
+                                 data=dict(action="create", csrf=csrf(home), **account)).status_code == 403
+        for role, allowed in [
+            ("team_admin", range(6)), ("team_reception", [0]), ("team_workshop", [0,1,2]),
+            ("team_content", [2,3]), ("team_finance", [4])
+        ]:
+            if role != "team_admin":
+                manage("assign", 303, member=member, role=role)
+                assert other.get(url + admin, timeout=5, allow_redirects=False).status_code == 303
+                assert sign_in(email, secret) == 303
+            for i, module in enumerate(["demandes","clients","catalogue","a-propos","finances","notifications","equipe"]):
+                response = other.get(url + admin + "-" + module, timeout=5, allow_redirects=False)
+                assert response.status_code == (200 if i in allowed else 403), (role, module, response.status_code)
+        manage("disable", 303, member=member)
+        assert other.get(url + admin, timeout=5, allow_redirects=False).status_code == 303
+        assert sign_in(email, secret) == 401
+        fresh = re.search(pattern, manage("enable", member=member))[1]
+        assert sign_in(email, fresh) == 303
+        assert re.search(pattern, manage("reset", member=member))[1] != fresh
+        assert other.get(url + admin, timeout=5, allow_redirects=False).status_code == 303
+        print("Équipe, cinq fonctions, restrictions et révocation des sessions OK")
         assert "désactivé" in sp.check_output(
             php + [site / "bin/send-notifications.php", "1"], text=True
         )

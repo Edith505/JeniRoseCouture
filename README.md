@@ -77,7 +77,28 @@ Choisir une adresse et un mot de passe propres au compte d’administration. Le 
 
 Ouvrir http://jeni-rose-couture.local/index.php?route=admin-login. Vérifier qu’un accès direct à l’administration redirige vers le formulaire avant la connexion, que la connexion ouvre l’administration et que la déconnexion redirige vers le formulaire.
 
-La session expire après 30 minutes d’inactivité ou 8 heures au total. Le formulaire limite les tentatives à 10 par adresse réseau sur 15 minutes. Le rôle admin reçoit la permission `admin.access`. L’attribution des permissions aux autres rôles se fera avec leurs fonctionnalités. En hébergement, configurer Apache pour servir l’administration en HTTPS et prévoir une purge périodique des compteurs anciens.
+La session expire après 30 minutes d’inactivité ou 8 heures au total. Le formulaire limite les tentatives à 10 par adresse réseau sur 15 minutes. Le rôle admin reçoit la permission `admin.access`. En hébergement, configurer Apache pour servir l’administration en HTTPS et prévoir une purge périodique des compteurs anciens.
+
+## Gestion de l’équipe
+
+Après installation des permissions métier et création du premier administrateur, désigner le compte responsable depuis la racine du projet.
+
+```bash
+read -rp 'Adresse du compte responsable : ' email_admin
+php bin/setup-team.php "$email_admin"
+```
+
+La commande initialise les droits dans les tables existantes. Elle peut être relancée pour le même compte et refuse de désigner un autre propriétaire. Se reconnecter puis ouvrir **Administration → Mon équipe**. Les comptes historiques autres que le propriétaire restent en lecture seule dans cette liste.
+
+| Fonction | Modules disponibles |
+| --- | --- |
+| Accueil | Rendez-vous, devis et planning |
+| Responsable d’atelier | Accueil, clients, commandes, prestations et tarifs |
+| Comptabilité | Facturation, paiements, dépenses et rapports |
+| Gestion du site | Prestations, tarifs et page À propos |
+| Administrateur | Tous les modules métier et les notifications |
+
+Chaque membre peut éditer son profil. Seul le super-administrateur peut créer des membres, modifier leurs fonctions, suspendre ou réactiver leurs comptes et réinitialiser leurs mots de passe. Chaque opération requiert son mot de passe personnel. Le mot de passe généré est affiché une fois. Le transmettre en privé et demander au membre de le changer dans **Mon profil**. Aucun courriel automatique n’est envoyé.
 
 ## Gabarits et ressources visuelles
 

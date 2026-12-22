@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\About\AboutContent;
 use App\Auth\AdminAccess;
+use App\Auth\Team;
 use App\Auth\AccountProfile;
 use App\Auth\AdminSession;
 use App\Catalog\Catalogue;
@@ -41,7 +42,7 @@ final class AdminController
             'admin-login', 'admin-profil' => ['GET', 'HEAD', 'POST'],
             'admin-logout' => ['POST'],
             'admin', 'admin-avatar', 'admin-catalogue', 'admin-a-propos-apercu', 'admin-a-propos-image' => ['GET', 'HEAD'],
-            'admin-prestation', 'admin-categorie', 'admin-a-propos', 'admin-a-propos-entree', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications' => ['GET', 'HEAD', 'POST'],
+            'admin-prestation', 'admin-categorie', 'admin-a-propos', 'admin-a-propos-entree', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications', 'admin-equipe' => ['GET', 'HEAD', 'POST'],
         };
 
         if (!in_array($method, $allowed, true)) {
@@ -73,7 +74,7 @@ final class AdminController
                 'admin', 'admin-profil', 'admin-avatar' => $this->home($route, $method),
                 'admin-catalogue', 'admin-prestation', 'admin-categorie',
                 'admin-a-propos', 'admin-a-propos-entree', 'admin-a-propos-apercu', 'admin-a-propos-image',
-                'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications'
+                'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications', 'admin-equipe'
                     => $this->feature($route, $method),
             };
         } catch (Throwable $error) {
@@ -198,6 +199,7 @@ final class AdminController
             str_starts_with($route, 'admin-a-propos') => 'about.manage',
             $route === 'admin-demandes' => 'requests.manage',
             $route === 'admin-finances' => 'finance.manage',
+            $route === 'admin-equipe' => 'users.manage',
             $route === 'admin-notifications' => 'notifications.manage',
             $route === 'admin-clients' || $route === 'admin-commandes' => 'sales.manage',
             in_array($route, ['admin-catalogue', 'admin-categorie', 'admin-prestation'], true) => 'catalog.manage',
@@ -213,6 +215,7 @@ final class AdminController
         AdminSession::touch();
         $navigation = $this->navigation($database, $access, $userId);
         match ($permission) {
+            'users.manage' => (new TeamController(new Team($database)))->dispatch($method, $userId, $navigation),
             'about.manage' => (new AdminAboutController(new AboutContent($database)))->dispatch($route, $method, $navigation),
             'requests.manage' => (new AdminRequestsController(new ClientRequests($database)))->dispatch($method, $userId, $navigation),
             'notifications.manage' => (new AdminNotificationsController(new Outbox($database)))->dispatch($method, $navigation),
@@ -234,6 +237,7 @@ final class AdminController
             $access->can($userId, 'sales.manage'),
             $access->can($userId, 'finance.manage'),
             $access->can($userId, 'notifications.manage'),
+            'team' => $access->can($userId, 'users.manage'),
             'name' => (string) $profile->fetchColumn(),
             'hasAvatar' => (new AccountProfile($database, $userId))->hasAvatar(),
             'nonce' => $this->scriptNonce,

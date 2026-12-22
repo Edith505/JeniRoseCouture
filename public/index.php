@@ -68,7 +68,7 @@ if ($path !== '/' && $path !== '/index.php') {
 $route = $_GET['route'] ?? null;
 if (in_array($route, [
     'admin', 'admin-profil', 'admin-avatar', 'admin-login', 'admin-logout', 'admin-catalogue', 'admin-prestation', 'admin-categorie',
-    'admin-a-propos', 'admin-a-propos-entree', 'admin-a-propos-apercu', 'admin-a-propos-image', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications',
+    'admin-a-propos', 'admin-a-propos-entree', 'admin-a-propos-apercu', 'admin-a-propos-image', 'admin-demandes', 'admin-clients', 'admin-commandes', 'admin-finances', 'admin-notifications', 'admin-equipe',
 ], true)) {
     (new AdminController())->dispatch($route, $method);
     return;

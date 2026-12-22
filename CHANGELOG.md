@@ -132,3 +132,16 @@
 
 - Ajout du profil personnel dans le menu du compte. Modification du nom, de l’adresse de connexion et du mot de passe, avec confirmation du secret actuel pour les changements d’identifiants et renouvellement de la session.
 - Photo personnelle privée et facultative, avec retour aux initiales après suppression. La migration 009 crée la table des avatars. Les sessions antérieures à cette version demandent une reconnexion.
+
+## Formulaires de l’administration
+
+- Les champs de saisie, listes de sélection, zones de texte et sélecteurs de fichier utilisent une bordure inférieure unique. Le trait devient plus épais et corail au focus.
+
+## Gestion des membres de l’atelier
+
+- Ajout de « Mon équipe » et de cinq fonctions aux droits prédéfinis. Le compte responsable est désigné en ligne de commande.
+- Contrôle côté serveur des accès, vérification du mot de passe du responsable et révocation des sessions lors des changements de fonction, suspensions et réinitialisations.
+
+## Fond du tableau de bord
+
+- Fond blanc commun aux pages administratives et au bloc du profil. Les indicateurs et les commandes conservent leurs couleurs.

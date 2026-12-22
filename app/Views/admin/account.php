@@ -21,7 +21,7 @@ $token = '<input type="hidden" name="csrf" value="' . $adminEscape($csrf) . '">'
         <form method="post" action="<?= $endpoint ?>" enctype="multipart/form-data" class="avatar-form">
             <?= $token ?>
             <label>Photo de profil
-                <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-limit">
+                <input class="field-input" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-limit">
             </label>
             <p id="photo-limit" class="catalogue-note">JPEG, PNG ou WebP · 2 Mio maximum</p>
             <div class="page-actions">

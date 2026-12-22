@@ -58,6 +58,10 @@ document.addEventListener('submit', event => {
     if (form.method !== 'post' || event.submitter?.formNoValidate) return;
     const intent = event.submitter?.name === 'intent' ? event.submitter.value : '';
     let message = confirmations[intent];
+    if (form.classList.contains('team-form')) {
+        if (event.submitter?.value === 'disable') message = 'Suspendre immédiatement l’accès de ce membre ?';
+        if (event.submitter?.value === 'reset') message = 'Remplacer le mot de passe du membre et fermer ses sessions ?';
+    }
     const state = form.querySelector('select[name=status]');
     if (!message && state && ['cancelled', 'declined'].includes(state.value) && !state.selectedOptions[0].defaultSelected) {
         message = 'Confirmer le passage au statut « ' + state.selectedOptions[0].text.trim() + ' » ?';

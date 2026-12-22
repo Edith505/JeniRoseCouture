@@ -165,3 +165,18 @@
 
 - Page locale accessible depuis le menu du compte. Aucun droit supplémentaire ni modification du profil de facturation. La migration 009 est nécessaire pour les photos.
 - Recette sur base MySQL isolée avec PHP 8.3 et 8.5. Vérification de la séparation des comptes, des entrées invalides, des doublons d’e-mail, de la photo privée, des anciens identifiants et de la révocation des autres sessions. Chrome à 320, 390, 768, 1 024 et 1 440 px. Contrôles automatisés axe à 390 et 1 440 px.
+
+## Champs soulignés dans l’administration
+
+- Style commun à l’administration et à sa page de connexion. Les boutons, cases à cocher, boutons radio et formulaires publics conservent leur présentation.
+- Chrome sur serveur de test isolé avec données fictives. Contrôle de 119 champs sur 22 vues aux largeurs de 320, 390 et 1 440 px, plus la connexion. Recette de livraison réussie.
+
+## Mon équipe
+
+- Le compte administrateur local existant a reçu le rôle de super-administration. Aucun compte supplémentaire n’a été créé sur la base locale. Une nouvelle connexion est nécessaire.
+- Recette isolée réussie sous PHP 8.3 et 8.5 avec MySQL. Vérifications des cinq fonctions, des accès directs GET, HEAD et POST, de la protection du propriétaire et des sessions après changement des droits. Tests de sécurité et SEO réussis.
+- Chrome à 320, 390 et 1 440 px pour la liste, la création et la gestion d’un membre. Aucun débordement horizontal ni violation signalée par axe aux deux largeurs auditées (390 et 1 440 px).
+
+## Fond blanc dans l’administration
+
+- Contrôle de la feuille de style commune. Les dégradés restants sont réservés à la page de connexion.

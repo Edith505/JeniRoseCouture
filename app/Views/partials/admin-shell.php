@@ -45,6 +45,9 @@ if ($financeNavigation) {
 if ($aboutNavigation) {
     $sections['Contenu du site']['about'] = ['panels-top-left', 'À propos', 'admin-a-propos'];
 }
+if ($navigation['team']) {
+    $sections['Administration']['team'] = ['users', 'Mon équipe', 'admin-equipe'];
+}
 if ($notificationsNavigation) {
     $sections['Administration']['notifications'] = ['bell', 'Notifications', 'admin-notifications'];
 }
@@ -55,6 +58,7 @@ $pageTitle = match ($activeAdminPage) {
     default => explode(' | ', $title)[0],
 };
 $subtitle = match ($current) {
+    'team' => 'Membres de l’atelier et droits d’accès',
     'account' => 'Vos informations personnelles et votre sécurité',
     'overview' => 'Suivez l’activité de votre atelier',
     'appointments' => 'Demandes, confirmations et suivi des rendez-vous',

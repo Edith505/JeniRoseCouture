@@ -90,7 +90,7 @@ final class AccountProfile
         if (!(new AttemptLimiter($this->db))->recordAttempt('account:' . $this->id)) {
             throw new DomainException('Trop de tentatives. Réessayez dans 15 minutes.');
         }
-        $stmt = $this->db->prepare('SELECT email, password_hash FROM users WHERE id = ? AND disabled_at IS NULL');
+        $stmt = $this->db->prepare('SELECT role_id, email, password_hash FROM users WHERE id = ? AND disabled_at IS NULL');
         $stmt->execute([$this->id]);
         $user = $stmt->fetch();
         if (!$user || !AdminSession::matchesStamp(AdminAccess::stamp($user))
@@ -133,6 +133,6 @@ final class AccountProfile
         if ($save->rowCount() !== 1) {
             throw new DomainException('Le compte a changé. Reconnectez-vous avant de réessayer.');
         }
-        AdminSession::signIn($this->id, AdminAccess::stamp(['email' => $email, 'password_hash' => $hash]));
+        AdminSession::signIn($this->id, AdminAccess::stamp(['role_id' => $user['role_id'], 'email' => $email, 'password_hash' => $hash]));
     }
 }

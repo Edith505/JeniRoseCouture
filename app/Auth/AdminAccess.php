@@ -17,7 +17,7 @@ final class AdminAccess
     public function authenticate(string $email, string $password): ?array
     {
         $query = $this->database->prepare(
-            'SELECT id, email, password_hash FROM users WHERE email = ? AND disabled_at IS NULL'
+            'SELECT id, role_id, email, password_hash FROM users WHERE email = ? AND disabled_at IS NULL'
         );
         $query->execute([$email]);
         $user = $query->fetch();
@@ -32,12 +32,12 @@ final class AdminAccess
 
     public static function stamp(array $user): string
     {
-        return hash('sha256', $user['email'] . "\0" . $user['password_hash']);
+        return hash('sha256', $user['role_id'] . "\0" . $user['email'] . "\0" . $user['password_hash']);
     }
 
     public function sessionValid(int $userId): bool
     {
-        $query = $this->database->prepare('SELECT email, password_hash FROM users WHERE id = ? AND disabled_at IS NULL');
+        $query = $this->database->prepare('SELECT role_id, email, password_hash FROM users WHERE id = ? AND disabled_at IS NULL');
         $query->execute([$userId]);
         $user = $query->fetch();
         return $user && AdminSession::matchesStamp(self::stamp($user));
@@ -47,9 +47,11 @@ final class AdminAccess
     {
         $query = $this->database->prepare(
             'SELECT 1 FROM users
+             JOIN roles ON roles.id = users.role_id
              JOIN role_permissions ON role_permissions.role_id = users.role_id
              JOIN permissions ON permissions.id = role_permissions.permission_id
-             WHERE users.id = ? AND users.disabled_at IS NULL AND permissions.code = ?'
+             WHERE users.id = ? AND users.disabled_at IS NULL AND permissions.code = ?
+             AND (permissions.code <> \'users.manage\' OR roles.code = \'super_admin\')'
         );
         $query->execute([$userId, $permission]);
 
