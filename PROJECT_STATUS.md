@@ -180,3 +180,7 @@
 ## Fond blanc dans l’administration
 
 - Contrôle de la feuille de style commune. Les dégradés restants sont réservés à la page de connexion.
+
+## Rétablissement des bordures des formulaires
+
+- Retour au style des champs antérieur au soulignement. Contrôle Chrome sur 118 champs dans 22 vues à 320, 390 et 1 440 px, ainsi que sur la connexion. Vérification du contour au focus sur le profil. Recette de livraison réussie.

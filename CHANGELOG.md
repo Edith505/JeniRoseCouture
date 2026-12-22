@@ -145,3 +145,7 @@
 ## Fond du tableau de bord
 
 - Fond blanc commun aux pages administratives et au bloc du profil. Les indicateurs et les commandes conservent leurs couleurs.
+
+## Retour aux champs encadrés
+
+- Rétablissement des bordures arrondies sur les quatre côtés des champs administratifs et du contour au focus. Le fond blanc du tableau de bord est conservé.
